@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChemPilot — AI-Powered Formulation, Inventory & Dual-Currency ERP for Chemical Manufacturing</title>
+  <meta name="description" content="ChemPilot is an offline-first Android ERP, batch formulation, warehouse inventory, and dual-currency accounting system engineered for chemical factories and manufacturing workshops." />
+  <style>
+    :root {
+      --bg: #070d19;
+      --bg-elevated: #0e1729;
+      --card: #111c33;
+      --card-border: rgba(148, 163, 184, 0.14);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --accent: #06b6d4;
+      --badge-bg: rgba(16, 185, 129, 0.12);
+      --badge-border: rgba(16, 185, 129, 0.35);
+      --shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", "Noto Sans", Arial, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.11), transparent 35%),
+                  radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.10), transparent 38%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 13, 25, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      color: #041311;
+      font-weight: 900;
+      font-size: 1.05rem;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-select {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .lang-select:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #0ea5e9);
+      color: #031511;
+      box-shadow: 0 10px 25px -6px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--card-border);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .btn-lg {
+      padding: 14px 26px;
+      font-size: 1.05rem;
+      border-radius: 13px;
+    }
+
+    /* Quick Language Bar */
+    .lang-strip {
+      background: rgba(14, 23, 41, 0.7);
+      border-bottom: 1px solid var(--card-border);
+      padding: 8px 0;
+    }
+
+    .lang-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .lang-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .lang-pill {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .lang-pill:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .lang-pill.active {
+      background: var(--badge-bg);
+      color: var(--primary);
+      border-color: var(--badge-border);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      max-width: 920px;
+      margin: 0 auto 18px;
+      background: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+      color: var(--muted);
+      max-width: 780px;
+      margin: 0 auto 30px;
+    }
+
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .trust-item {
+      background: rgba(17, 28, 51, 0.72);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    /* Sections */
+    section {
+      padding: 54px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 38px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    /* Feature Cards */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(16, 185, 129, 0.38);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #f8fafc;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card li {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Industries & Specs */
+    .industries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .industry-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .industry-box h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--accent);
+    }
+
+    .industry-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .specs-panel {
+      background: linear-gradient(145deg, #0f192e, #0b1324);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      align-items: center;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spec-list li {
+      font-size: 0.94rem;
+      color: #e2e8f0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .download-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .download-box h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .download-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 34px 0;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 42px 0 32px;
+      }
+      .btn-lg {
+        width: 100%;
+      }
+      .specs-panel {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon">CP</span>
+        <span>ChemPilot <small style="font-size:0.75rem;color:var(--primary);font-weight:700;">v10.0</small></span>
+      </a>
+      <div class="nav-actions">
+        <select id="langSelect" class="lang-select" aria-label="Language Selector"></select>
+        <a href="privacy.html" class="btn btn-secondary" data-i18n="navPrivacy">Privacy Policy</a>
+        <a href="https://github.com/kserithaer-cyber/chempilot-site/releases/latest/download/ChemPilot-latest.apk" class="btn btn-primary" data-i18n="navDownload">Download APK</a>
+      </div>
+    </div>
+    <div class="lang-strip">
+      <div class="container lang-pills" id="langPills"></div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge" data-i18n="heroBadge">Official Release v10.0 • Signed Android APK</div>
+        <h1 data-i18n="heroTitle">Complete AI Formulation, Warehouse &amp; Dual-Currency ERP for Chemical Manufacturing</h1>
+        <p data-i18n="heroSubtitle">
+          Built for detergent, paint, coating, perfume, cosmetic, and industrial chemical factories. Manage batch recipes, waste tracking, raw materials, wholesale/retail invoicing, AI invoice scanning, and encrypted Google Drive backups — 100% offline-first.
+        </p>
+        <div class="hero-cta">
+          <a href="https://github.com/kserithaer-cyber/chempilot-site/releases/latest/download/ChemPilot-latest.apk" class="btn btn-primary btn-lg" data-i18n="ctaPrimary">
+            ⬇ Download Latest APK (Direct)
+          </a>
+          <a href="https://github.com/kserithaer-cyber/chempilot-site/releases/latest" target="_blank" rel="noopener" class="btn btn-secondary btn-lg" data-i18n="ctaSecondary">
+            View Release Notes &amp; SHA-256
+          </a>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-item" data-i18n="trust1">⚡ 100% Offline-First Factory Operation</div>
+          <div class="trust-item" data-i18n="trust2">🌍 12 Global Languages + BiDi Engine</div>
+          <div class="trust-item" data-i18n="trust3">🔒 Biometric Fingerprint &amp; Fiscal Lock</div>
+          <div class="trust-item" data-i18n="trust4">☁️ Private Google Drive App-Folder Sync</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comprehensive Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="featSectionTitle">Every Operational Detail Engineered Into One System</h2>
+          <p data-i18n="featSectionSub">From raw chemical drums on the warehouse floor to final customer statements and annual fiscal archiving.</p>
+        </div>
+
+        <div class="features-grid">
+          <!-- 1 -->
+          <article class="card">
+            <div class="card-icon">🧪</div>
+            <h3 data-i18n="f1Title">Smart Batch Formulation &amp; Production</h3>
+            <p data-i18n="f1Desc">Precision chemical batch management with dynamic scaling and real-time cost calculation.</p>
+            <ul>
+              <li data-i18n="f1b1">Automatic batch scaling to any target weight or volume (kg, g, L, mL).</li>
+              <li data-i18n="f1b2">Customizable finishing additives (fragrances, dyes, active enhancers) &amp; sub-variants.</li>
+              <li data-i18n="f1b3">Production waste &amp; shrinkage tracking for accurate true unit cost.</li>
+              <li data-i18n="f1b4">Instant raw-material deduction from stock upon batch execution.</li>
+            </ul>
+          </article>
+
+          <!-- 2 -->
+          <article class="card">
+            <div class="card-icon">🏭</div>
+            <h3 data-i18n="f2Title">Multi-Category Warehouse &amp; Stock Control</h3>
+            <p data-i18n="f2Desc">Unified inventory tracking across raw chemicals, packaging containers, and finished goods.</p>
+            <ul>
+              <li data-i18n="f2b1">Supports both packaged unit sales and bulk / weight-only sales.</li>
+              <li data-i18n="f2b2">Automated low-stock alerts before critical raw materials run out.</li>
+              <li data-i18n="f2b3">Full stock movement ledger with BiDi-isolated numeric equations.</li>
+              <li data-i18n="f2b4">Instant valuation of total warehouse inventory in primary &amp; secondary currencies.</li>
+            </ul>
+          </article>
+
+          <!-- 3 -->
+          <article class="card">
+            <div class="card-icon">💱</div>
+            <h3 data-i18n="f3Title">Dual-Currency Accounting &amp; Sales</h3>
+            <p data-i18n="f3Desc">Built-in multi-currency financial engine tailored for volatile exchange markets.</p>
+            <ul>
+              <li data-i18n="f3b1">Dual USD &amp; local currency pricing with instant exchange-rate recalculation.</li>
+              <li data-i18n="f3b2">Wholesale &amp; Retail customer tiers with automatic price-list selection.</li>
+              <li data-i18n="f3b3">Sequential invoices (INV-0001), supplier bills, partial payments &amp; debt ledgers.</li>
+              <li data-i18n="f3b4">Cashbox, operational expenses, and net profit analytics.</li>
+            </ul>
+          </article>
+
+          <!-- 4 -->
+          <article class="card">
+            <div class="card-icon">🤖</div>
+            <h3 data-i18n="f4Title">Gemini Vision AI Invoice Scanner</h3>
+            <p data-i18n="f4Desc">Eliminate manual data entry by scanning paper supplier invoices with your camera.</p>
+            <ul>
+              <li data-i18n="f4b1">Extracts item names, quantities, weights, and unit prices automatically.</li>
+              <li data-i18n="f4b2">Direct camera capture or gallery image import inside the purchase screen.</li>
+              <li data-i18n="f4b3">Interactive review before posting directly to supplier accounts and stock.</li>
+              <li data-i18n="f4b4">Voice microphone support for fast hands-free workshop input.</li>
+            </ul>
+          </article>
+
+          <!-- 5 -->
+          <article class="card">
+            <div class="card-icon">🗂️</div>
+            <h3 data-i18n="f5Title">Document Vault, PDF &amp; WhatsApp</h3>
+            <p data-i18n="f5Desc">Paperless document archiving and one-tap customer communication.</p>
+            <ul>
+              <li data-i18n="f5b1">Dedicated Document Vault for scanned receipts, lab sheets &amp; certificates synced to Drive.</li>
+              <li data-i18n="f5b2">One-tap WhatsApp sharing of formatted invoices and customer account statements.</li>
+              <li data-i18n="f5b3">Native Android print manager &amp; clean PDF generation/sharing.</li>
+              <li data-i18n="f5b4">Customizable company branding and logo header on printed documents.</li>
+            </ul>
+          </article>
+
+          <!-- 6 -->
+          <article class="card">
+            <div class="card-icon">☁️</div>
+            <h3 data-i18n="f6Title">Offline-First &amp; Private Google Drive Sync</h3>
+            <p data-i18n="f6Desc">Your factory never stops when the internet drops — and your data stays 100% yours.</p>
+            <ul>
+              <li data-i18n="f6b1">Zero dependency on external cloud servers; works completely offline.</li>
+              <li data-i18n="f6b2">Uses restricted drive.appdata scope (hidden app folder — cannot see your personal files).</li>
+              <li data-i18n="f6b3">Continuous live sync plus 7-day automatic rotating daily backups.</li>
+              <li data-i18n="f6b4">One-tap selective or full cloud restore when switching phones.</li>
+            </ul>
+          </article>
+
+          <!-- 7 -->
+          <article class="card">
+            <div class="card-icon">🛡️</div>
+            <h3 data-i18n="f7Title">Biometric Fingerprint &amp; Fiscal Archiving</h3>
+            <p data-i18n="f7Desc">Enterprise-grade financial protection and annual accounting period closure.</p>
+            <ul>
+              <li data-i18n="f7b1">Hardware fingerprint authentication for sensitive actions and data recovery.</li>
+              <li data-i18n="f7b2">True read-only Fiscal Year Archiving with historical year viewer.</li>
+              <li data-i18n="f7b3">Clean invoice sequence reset for each new fiscal year.</li>
+              <li data-i18n="f7b4">Selective archive preview and safe restore verification.</li>
+            </ul>
+          </article>
+
+          <!-- 8 -->
+          <article class="card">
+            <div class="card-icon">⏰</div>
+            <h3 data-i18n="f8Title">Native Alarms &amp; 12-Language BiDi Engine</h3>
+            <p data-i18n="f8Desc">Precision scheduling and localized usability for international teams.</p>
+            <ul>
+              <li data-i18n="f8b1">Exact Android system alarms surviving device reboots for batch curing &amp; aging.</li>
+              <li data-i18n="f8b2">Scheduled reminders for customer debt follow-ups and raw material restocking.</li>
+              <li data-i18n="f8b3">Full interface in 12 languages with automatic RTL/LTR layout switching.</li>
+              <li data-i18n="f8b4">Strict &lt;bdi dir="ltr"&gt; isolation for error-free numbers, codes, and currencies.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Industries -->
+    <section id="industries">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="indTitle">Engineered Across Chemical &amp; Formulation Sectors</h2>
+          <p data-i18n="indSub">Flexible terminology and multi-variant structure adapt naturally to your production line.</p>
+        </div>
+        <div class="industries-grid">
+          <div class="industry-box">
+            <h4 data-i18n="ind1Title">🧼 Detergents &amp; Cleaners</h4>
+            <p data-i18n="ind1Desc">Liquid dish soap, laundry detergents, surface cleaners, disinfectants, and bulk drum distribution.</p>
+          </div>
+          <div class="industry-box">
+            <h4 data-i18n="ind2Title">🎨 Paints, Resins &amp; Coatings</h4>
+            <p data-i18n="ind2Desc">Base formulations, pigment tinting additives, viscosity modifiers, and batch yield tracking.</p>
+          </div>
+          <div class="industry-box">
+            <h4 data-i18n="ind3Title">🧴 Cosmetics &amp; Personal Care</h4>
+            <p data-i18n="ind3Desc">Shampoos, conditioners, lotions, fragrance variants, and preservative dosing precision.</p>
+          </div>
+          <div class="industry-box">
+            <h4 data-i18n="ind4Title">⚗️ Perfumes &amp; Industrial Chemicals</h4>
+            <p data-i18n="ind4Desc">Essential oil blending, maceration/aging alarms, adhesives, and custom chemical compounding.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Specs & Direct Download -->
+    <section id="download">
+      <div class="container">
+        <div class="specs-panel">
+          <div>
+            <h2 style="margin-bottom:14px;" data-i18n="specTitle">Technical Specifications &amp; Safe Updates</h2>
+            <ul class="spec-list">
+              <li data-i18n="spec1"><strong>Platform:</strong> Android 7.0+ (API 24 to Android 15)</li>
+              <li data-i18n="spec2"><strong>Package Size:</strong> ~6.1 MB (Lightweight, fast native WebView + Java bridges)</li>
+              <li data-i18n="spec3"><strong>Signing &amp; Integrity:</strong> Persistent cryptographic keystore — install updates directly over previous versions without losing local data.</li>
+              <li data-i18n="spec4"><strong>Privacy Guarantee:</strong> Zero telemetry tracking; cloud backups reside strictly inside your personal Google Drive appDataFolder.</li>
+            </ul>
+          </div>
+          <div class="download-box">
+            <h3 data-i18n="dlBoxTitle">Ready to Deploy ChemPilot?</h3>
+            <p data-i18n="dlBoxSub">Download the latest signed APK directly from our automated release pipeline.</p>
+            <a href="https://github.com/kserithaer-cyber/chempilot-site/releases/latest/download/ChemPilot-latest.apk" class="btn btn-primary btn-lg" style="width:100%;margin-bottom:10px;" data-i18n="ctaPrimary">
+              ⬇ Download Latest APK (Direct)
+            </a>
+            <div style="font-size:0.82rem;color:var(--muted);">
+              <a href="privacy.html" style="text-decoration:underline;" data-i18n="navPrivacy">Privacy Policy</a> •
+              <a href="https://github.com/kserithaer-cyber/chempilot-site/releases" target="_blank" rel="noopener" style="text-decoration:underline;" data-i18n="allReleases">All Releases</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 <strong>ChemPilot</strong> — Industrial Chemical Formulation &amp; Accounting ERP.</div>
+      <div class="footer-links">
+        <a href="https://github.com/kserithaer-cyber/chempilot-site/releases/latest/download/ChemPilot-latest.apk" data-i18n="navDownload">Download APK</a>
+        <a href="https://github.com/kserithaer-cyber/chempilot-site/releases" target="_blank" rel="noopener" data-i18n="allReleases">All Releases</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const LANGUAGES = [
+      { code: "en", name: "English", dir: "ltr" },
+      { code: "ar", name: "العربية", dir: "rtl" },
+      { code: "tr", name: "Türkçe", dir: "ltr" },
+      { code: "fr", name: "Français", dir: "ltr" },
+      { code: "de", name: "Deutsch", dir: "ltr" },
+      { code: "es", name: "Español", dir: "ltr" },
+      { code: "ru", name: "Русский", dir: "ltr" },
+      { code: "fa", name: "فارسی", dir: "rtl" },
+      { code: "ur", name: "اردو", dir: "rtl" },
+      { code: "hi", name: "हिन्दी", dir: "ltr" },
+      { code: "zh", name: "中文", dir: "ltr" },
+      { code: "pt", name: "Português", dir: "ltr" }
+    ];
+
+    const I18N = {
+      en: {
+        navPrivacy: "Privacy Policy",
+        navDownload: "Download APK",
+        allReleases: "All Releases",
+        heroBadge: "Official Release v10.0 • Signed Android APK",
+        heroTitle: "Complete AI Formulation, Warehouse & Dual-Currency ERP for Chemical Manufacturing",
+        heroSubtitle: "Built for detergent, paint, coating, perfume, cosmetic, and industrial chemical factories. Manage batch recipes, waste tracking, raw materials, wholesale/retail invoicing, AI invoice scanning, and encrypted Google Drive backups — 100% offline-first.",
+        ctaPrimary: "⬇ Download Latest APK (Direct)",
+        ctaSecondary: "View Release Notes & SHA-256",
+        trust1: "⚡ 100% Offline-First Factory Operation",
+        trust2: "🌍 12 Global Languages + BiDi Engine",
+        trust3: "🔒 Biometric Fingerprint & Fiscal Lock",
+        trust4: "☁️ Private Google Drive App-Folder Sync",
+        featSectionTitle: "Every Operational Detail Engineered Into One System",
+        featSectionSub: "From raw chemical drums on the warehouse floor to final customer statements and annual fiscal archiving.",
+        f1Title: "Smart Batch Formulation & Production",
+        f1Desc: "Precision chemical batch management with dynamic scaling and real-time cost calculation.",
+        f1b1: "Automatic batch scaling to any target weight or volume (kg, g, L, mL).",
+        f1b2: "Customizable finishing additives (fragrances, dyes, active enhancers) & sub-variants.",
+        f1b3: "Production waste & shrinkage tracking for accurate true unit cost.",
+        f1b4: "Instant raw-material deduction from stock upon batch execution.",
+        f2Title: "Multi-Category Warehouse & Stock Control",
+        f2Desc: "Unified inventory tracking across raw chemicals, packaging containers, and finished goods.",
+        f2b1: "Supports both packaged unit sales and bulk / weight-only sales.",
+        f2b2: "Automated low-stock alerts before critical raw materials run out.",
+        f2b3: "Full stock movement ledger with BiDi-isolated numeric equations.",
+        f2b4: "Instant valuation of total warehouse inventory in primary & secondary currencies.",
+        f3Title: "Dual-Currency Accounting & Sales",
+        f3Desc: "Built-in multi-currency financial engine tailored for volatile exchange markets.",
+        f3b1: "Dual USD & local currency pricing with instant exchange-rate recalculation.",
+        f3b2: "Wholesale & Retail customer tiers with automatic price-list selection.",
+        f3b3: "Sequential invoices (INV-0001), supplier bills, partial payments & debt ledgers.",
+        f3b4: "Cashbox, operational expenses, and net profit analytics.",
+        f4Title: "Gemini Vision AI Invoice Scanner",
+        f4Desc: "Eliminate manual data entry by scanning paper supplier invoices with your camera.",
+        f4b1: "Extracts item names, quantities, weights, and unit prices automatically.",
+        f4b2: "Direct camera capture or gallery image import inside the purchase screen.",
+        f4b3: "Interactive review before posting directly to supplier accounts and stock.",
+        f4b4: "Voice microphone support for fast hands-free workshop input.",
+        f5Title: "Document Vault, PDF & WhatsApp",
+        f5Desc: "Paperless document archiving and one-tap customer communication.",
+        f5b1: "Dedicated Document Vault for scanned receipts, lab sheets & certificates synced to Drive.",
+        f5b2: "One-tap WhatsApp sharing of formatted invoices and customer account statements.",
+        f5b3: "Native Android print manager & clean PDF generation/sharing.",
+        f5b4: "Customizable company branding and logo header on printed documents.",
+        f6Title: "Offline-First & Private Google Drive Sync",
+        f6Desc: "Your factory never stops when the internet drops — and your data stays 100% yours.",
+        f6b1: "Zero dependency on external cloud servers; works completely offline.",
+        f6b2: "Uses restricted drive.appdata scope (hidden app folder — cannot see your personal files).",
+        f6b3: "Continuous live sync plus 7-day automatic rotating daily backups.",
+        f6b4: "One-tap selective or full cloud restore when switching phones.",
+        f7Title: "Biometric Fingerprint & Fiscal Archiving",
+        f7Desc: "Enterprise-grade financial protection and annual accounting period closure.",
+        f7b1: "Hardware fingerprint authentication for sensitive actions and data recovery.",
+        f7b2: "True read-only Fiscal Year Archiving with historical year viewer.",
+        f7b3: "Clean invoice sequence reset for each new fiscal year.",
+        f7b4: "Selective archive preview and safe restore verification.",
+        f8Title: "Native Alarms & 12-Language BiDi Engine",
+        f8Desc: "Precision scheduling and localized usability for international teams.",
+        f8b1: "Exact Android system alarms surviving device reboots for batch curing & aging.",
+        f8b2: "Scheduled reminders for customer debt follow-ups and raw material restocking.",
+        f8b3: "Full interface in 12 languages with automatic RTL/LTR layout switching.",
+        f8b4: "Strict <bdi dir=\"ltr\"> isolation for error-free numbers, codes, and currencies.",
+        indTitle: "Engineered Across Chemical & Formulation Sectors",
+        indSub: "Flexible terminology and multi-variant structure adapt naturally to your production line.",
+        ind1Title: "🧼 Detergents & Cleaners",
+        ind1Desc: "Liquid dish soap, laundry detergents, surface cleaners, disinfectants, and bulk drum distribution.",
+        ind2Title: "🎨 Paints, Resins & Coatings",
+        ind2Desc: "Base formulations, pigment tinting additives, viscosity modifiers, and batch yield tracking.",
+        ind3Title: "🧴 Cosmetics & Personal Care",
+        ind3Desc: "Shampoos, conditioners, lotions, fragrance variants, and preservative dosing precision.",
+        ind4Title: "⚗️ Perfumes & Industrial Chemicals",
+        ind4Desc: "Essential oil blending, maceration/aging alarms, adhesives, and custom chemical compounding.",
+        specTitle: "Technical Specifications & Safe Updates",
+        spec1: "Platform: Android 7.0+ (API 24 to Android 15)",
+        spec2: "Package Size: ~6.1 MB (Lightweight, fast native WebView + Java bridges)",
+        spec3: "Signing & Integrity: Persistent cryptographic keystore — install updates directly over previous versions without losing local data.",
+        spec4: "Privacy Guarantee: Zero telemetry tracking; cloud backups reside strictly inside your personal Google Drive appDataFolder.",
+        dlBoxTitle: "Ready to Deploy ChemPilot?",
+        dlBoxSub: "Download the latest signed APK directly from our automated release pipeline."
+      },
+      ar: {
+        navPrivacy: "سياسة الخصوصية",
+        navDownload: "تحميل التطبيق APK",
+        allReleases: "جميع الإصدارات",
+        heroBadge: "الإصدار الرسمي v10.0 • حزمة أندرويد موقّعة ومؤمّنة",
+        heroTitle: "نظام متكامل بالذكاء الاصطناعي لإدارة التركيبات والمستودعات والمحاسبة مزدوجة العملة في المصانع الكيميائية",
+        heroSubtitle: "مصمم خصيصاً لورش ومصانع المنظفات، الدهانات والطلاء، العطور، مستحضرات التجميل، والكيماويات الصناعية. أدر الطبخات الإنتاجية، تتبع الهدر، المواد الأولية، فواتير الجملة والمفرق، مسح الفواتير بالذكاء الاصطناعي، والنسخ الاحتياطي السحابي المشفر — مع عمل كامل 100% بدون إنترنت.",
+        ctaPrimary: "⬇ تحميل أحدث إصدار APK مباشرة",
+        ctaSecondary: "سجل التحديثات وبصمة SHA-256",
+        trust1: "⚡ يعمل 100% بدون إنترنت داخل المصنع",
+        trust2: "🌍 يدعم 12 لغة عالمية ومحرك اتجاهات ذكي",
+        trust3: "🔒 حماية البصمة البيومترية وقفل السنوات المالية",
+        trust4: "☁️ مزامنة خاصة في مجلد التطبيق المخفي على Drive",
+        featSectionTitle: "كل تفصيلة تشغيلية في مصنعك مدمجة في نظام واحد",
+        featSectionSub: "من استلام براميل المواد الأولية في المستودع وحتى كشوف حسابات الزبائن وأرشفة السنوات المالية.",
+        f1Title: "إدارة التركيبات الكيميائية والطبخات الإنتاجية",
+        f1Desc: "تحكم دقيق بنسب المواد الخام وتحجيم الطبخات تلقائياً مع حساب التكلفة الحقيقية لحظياً.",
+        f1b1: "تحجيم تلقائي للوصفة لأي وزن أو حجم مستهدف (كغ، غرام، لتر، مل).",
+        f1b2: "تخصيص الإضافات النهائية (العطور، الألوان، المحسّنات) والأصناف الفرعية والمتغيرات.",
+        f1b3: "تتبع الهدر والفاقد الإنتاجي لحساب تكلفة الوحدة بدقة متناهية.",
+        f1b4: "خصم فوري وتلقائي للمواد الأولية من المستودع بمجرد تنفيذ الطبخة.",
+        f2Title: "إدارة المستودعات والمخزون متعدد الفئات",
+        f2Desc: "رقابة شاملة على المواد الخام، العبوات ومواد التعبئة، والمنتجات الجاهزة.",
+        f2b1: "يدعم البيع بالوحدات المعبأة والبيع بالوزن الصافي (الفرط) معاً.",
+        f2b2: "تنبيهات انخفاض المخزون قبل نفاد المواد الأولية الأساسية.",
+        f2b3: "سجل حركات مخزنية كامل مع عزل المعادلات الرقمية والعملات منعاً لتداخل الاتجاه.",
+        f2b4: "تقييم فوري لإجمالي قيمة المخزون بالعملة الأساسية والثانوية.",
+        f3Title: "المحاسبة الشاملة وتعدد العملات والمبيعات",
+        f3Desc: "محرك مالي مزدوج العملة مصمم للتعامل مع تقلبات أسعار الصرف بسلاسة.",
+        f3b1: "تسعير مزدوج بالدولار والعملة المحلية مع إعادة احتساب فورية وفق سعر الصرف.",
+        f3b2: "تصنيف الزبائن (جملة / مفرق) مع اختيار لائحة الأسعار تلقائياً في الفاتورة.",
+        f3b3: "فواتير مبيعات متسلسلة (INV-0001)، فواتير موردين، دفعات جزئية، وكشوف ذمم.",
+        f3b4: "إدارة الصندوق، المصاريف التشغيلية، وتحليل صافي الأرباح.",
+        f4Title: "مسح الفواتير بالذكاء الاصطناعي (Gemini Vision)",
+        f4Desc: "تخلّص من الإدخال اليدوي المرهق عبر تصوير فواتير الموردين الورقية بكاميرا الهاتف.",
+        f4b1: "استخراج أسماء المواد، الكميات، الأوزان، وأسعار الوحدة تلقائياً بدقة عالية.",
+        f4b2: "التقاط مباشر بالكاميرا أو استيراد صورة من المعرض داخل شاشة المشتريات.",
+        f4b3: "مراجعة تفاعلية قبل ترحيل الفاتورة مباشرة إلى حساب المورد والمستودع.",
+        f4b4: "دعم الإدخال الصوتي عبر الميكروفون لتسريع العمل داخل الورشة.",
+        f5Title: "خزينة المستندات، الطباعة PDF وأتمتة واتساب",
+        f5Desc: "أرشفة ورقية رقمية ومشاركة فورية للفواتير والكشوف مع الزبائن بضغطة واحدة.",
+        f5b1: "خزينة مستندات مخصصة لحفظ صور الفواتير وشهادات التحليل ومزامنتها سحابياً.",
+        f5b2: "إرسال الفواتير وكشوف الحسابات المنسقة عبر واتساب بضغطة زر واحدة.",
+        f5b3: "طباعة مباشرة عبر نظام أندرويد وتوليد ملفات PDF احترافية للمشاركة.",
+        f5b4: "تخصيص ترويسة الشركة والشعار التجاري على كافة المطبوعات.",
+        f6Title: "عمل كامل بدون إنترنت ومزامنة Google Drive الخاصة",
+        f6Desc: "عملك لا يتوقف عند انقطاع الشبكة — وبياناتك تبقى ملكك وحدك بنسبة 100%.",
+        f6b1: "استقلالية تامة عن الخوادم الوسيطة؛ يعمل بكامل طاقته دون اتصال بالإنترنت.",
+        f6b2: "يستخدم صلاحية drive.appdata المحصورة (مجلد مخفي للتطبيق دون الاطلاع على ملفاتك الشخصية).",
+        f6b3: "مزامنة حية مستمرة بالإضافة إلى 7 نسخ احتياطية يومية دوّارة تلقائياً.",
+        f6b4: "استعادة انتقائية أو كاملة بضغطة زر عند تغيير الهاتف أو التحديث.",
+        f7Title: "قفل البصمة البيومترية وأرشفة السنوات المالية",
+        f7Desc: "حماية مالية بمستوى المؤسسات وإغلاق سنوي منضبط للدورات المحاسبية.",
+        f7b1: "تأكيد الهوية ببصمة الإصبع قبل العمليات الحساسة واستعادة البيانات.",
+        f7b2: "قفل حقيقي للقراءة فقط للسنوات المالية المؤرشفة مع وضع استعراض السجلات السابقة.",
+        f7b3: "إعادة تصفير نظيفة لتسلسل الفواتير مع بداية كل سنة مالية جديدة.",
+        f7b4: "معاينة انتقائية للأرشيف والتحقق الآمن قبل الاستعادة.",
+        f8Title: "منبهات الخلفية الذكية ومحرك 12 لغة عالمية",
+        f8Desc: "جدولة دقيقة لمواعيد الإنتاج وتجربة استخدام محلية لكل فرق العمل.",
+        f8b1: "منبهات نظام أندرويد دقيقة تعمل في الخلفية وتستمر بعد إعادة تشغيل الهاتف لمواعيد التعتيق والطبخات.",
+        f8b2: "تذكيرات مجدولة لمتابعة ديون الزبائن وإعادة طلب المواد الأولية.",
+        f8b3: "واجهة كاملة بـ 12 لغة عالمية مع تبديل تلقائي لاتجاه العرض (RTL / LTR).",
+        f8b4: "عزل صارم للأرقام والرموز والعملات عبر وسم bdi لمنع انعكاسها.",
+        indTitle: "مصمم ليخدم مختلف قطاعات الصناعات الكيميائية والتركيبات",
+        indSub: "مصطلحات مرنة وبنية متعددة المتغيرات تتكيّف تلقائياً مع طبيعة خط إنتاجك.",
+        ind1Title: "🧼 المنظفات ومواد التنظيف",
+        ind1Desc: "سائل الجلي، مساحيق وسوائل الغسيل، منظفات الأرضيات، المعقمات، والتوزيع بالبراميل والوزن.",
+        ind2Title: "🎨 الدهانات والراتنجات والطلاء",
+        ind2Desc: "التركيبات الأساسية، إضافات التلوين والملونات، معدّلات اللزوجة، وحساب مردود الطبخة.",
+        ind3Title: "🧴 مستحضرات التجميل والعناية",
+        ind3Desc: "الشامبو، البلسم، الكريمات، متغيرات العطور، والدقة العالية في نسب المواد الحافظة.",
+        ind4Title: "⚗️ العطور والكيماويات الصناعية",
+        ind4Desc: "تركيب الزيوت العطرية، منبهات التعتيق، المواد اللاصقة، والخلطات الكيميائية المتخصصة.",
+        specTitle: "المواصفات التقنية وضمان التحديث الآمن",
+        spec1: "نظام التشغيل: أندرويد 7.0 فما فوق (من API 24 حتى Android 15)",
+        spec2: "حجم التطبيق: ~6.1 ميغابايت فقط (أداء فائق السرعة وخفيف على البطارية والذاكرة)",
+        spec3: "التوقيع الرقمي: مفتاح تشفير ثابت — ثبّت أي تحديث جديد مباشرة فوق الإصدار السابق دون فقدان بياناتك.",
+        spec4: "ضمان الخصوصية: بدون أي تتبع إعلاني؛ نسخك الاحتياطية محفوظة حصراً داخل مجلد التطبيق المخفي في حسابك على Google Drive.",
+        dlBoxTitle: "جاهز لتشغيل ChemPilot في ورشتك أو مصنعك؟",
+        dlBoxSub: "حمّل أحدث حزمة APK موقّعة مباشرة من قناة الإصدارات الرسمية."
+      },
+      tr: {
+        navPrivacy: "Gizlilik Politikası",
+        navDownload: "APK İndir",
+        allReleases: "Tüm Sürümler",
+        heroBadge: "Resmi Sürüm v10.0 • İmzalı Android APK",
+        heroTitle: "Kimyasal Üretim İçin Yapay Zeka Destekli Formülasyon, Depo ve Çift Dövizli ERP",
+        heroSubtitle: "Deterjan, boya, kaplama, parfüm, kozmetik ve endüstriyel kimya fabrikaları için geliştirildi. Parti reçetelerini, fire takibini, hammaddeleri, toptan/perakende faturalandırmayı, yapay zeka fatura taramayı ve şifreli Google Drive yedeklerini %100 çevrimdışı yönetin.",
+        ctaPrimary: "⬇ Son APK'yı Doğrudan İndir",
+        ctaSecondary: "Sürüm Notları ve SHA-256",
+        trust1: "⚡ %100 Çevrimdışı Fabrika Çalışması",
+        trust2: "🌍 12 Küresel Dil + BiDi Motoru",
+        trust3: "🔒 Parmak İzi Kilidi ve Mali Yıl Arşivi",
+        trust4: "☁️ Özel Google Drive Uygulama Klasörü Senkronizasyonu",
+        featSectionTitle: "Her Operasyonel Ayrıntı Tek Bir Sistemde",
+        featSectionSub: "Depodaki hammadde varillerinden müşteri ekstrelerine ve yıllık mali arşivlemeye kadar.",
+        f1Title: "Akıllı Parti Formülasyonu ve Üretim",
+        f1Desc: "Dinamik ölçeklendirme ve gerçek zamanlı maliyet hesaplaması ile hassas kimyasal parti yönetimi.",
+        f1b1: "Hedef ağırlık veya hacme (kg, g, L, mL) otomatik parti ölçeklendirme.",
+        f1b2: "Özelleştirilebilir son katkılar (esanslar, boyalar, artırıcılar) ve alt varyantlar.",
+        f1b3: "Gerçek birim maliyet için üretim firesi ve kayıp takibi.",
+        f1b4: "Parti üretildiğinde hammaddelerin stoktan anında düşülmesi.",
+        f2Title: "Çok Kategorili Depo ve Stok Kontrolü",
+        f2Desc: "Hammaddeler, ambalajlar ve mamuller genelinde birleşik envanter takibi.",
+        f2b1: "Hem paketli birim satışlarını hem de dökme / ağırlık bazlı satışları destekler.",
+        f2b2: "Kritik hammaddeler tükenmeden önce otomatik düşük stok uyarıları.",
+        f2b3: "BiDi korumalı sayısal denklemlerle tam stok hareket defteri.",
+        f2b4: "Ana ve ikincil para birimlerinde anlık toplam depo değerlemesi.",
+        f3Title: "Çift Dövizli Muhasebe ve Satış",
+        f3Desc: "Dalgalı döviz piyasaları için tasarlanmış yerleşik çoklu para birimi finans motoru.",
+        f3b1: "Anlık kur yeniden hesaplamalı çift USD ve yerel para birimi fiyatlandırması.",
+        f3b2: "Otomatik fiyat listesi seçimi ile Toptan ve Perakende müşteri kademeleri.",
+        f3b3: "Sıralı faturalar (INV-0001), tedarikçi faturaları, kısmi ödemeler ve borç defterleri.",
+        f3b4: "Kasa, işletme giderleri ve net kâr analizleri.",
+        f4Title: "Gemini Vision Yapay Zeka Fatura Tarayıcı",
+        f4Desc: "Kağıt tedarikçi faturalarını kameranızla tarayarak manuel veri girişini ortadan kaldırın.",
+        f4b1: "Ürün adlarını, miktarları, ağırlıkları ve birim fiyatları otomatik olarak çıkarır.",
+        f4b2: "Satın alma ekranında doğrudan kamera çekimi veya galeri içe aktarma.",
+        f4b3: "Tedarikçi hesaplarına ve stoğa işlemeden önce etkileşimli kontrol.",
+        f4b4: "Hızlı eller serbest atölye girişi için sesli mikrofon desteği.",
+        f5Title: "Belge Kasası, PDF ve WhatsApp",
+        f5Desc: "Kağıtsız belge arşivleme ve tek dokunuşla müşteri iletişimi.",
+        f5b1: "Drive ile senkronize edilen taranmış makbuzlar ve laboratuvar formları için Belge Kasası.",
+        f5b2: "Formatlı faturaların ve müşteri ekstrelerinin tek dokunuşla WhatsApp paylaşımı.",
+        f5b3: "Yerel Android yazdırma yöneticisi ve temiz PDF oluşturma/paylaşma.",
+        f5b4: "Basılı belgelerde özelleştirilebilir şirket logosu ve başlığı.",
+        f6Title: "Çevrimdışı Öncelikli ve Özel Google Drive Senkronizasyonu",
+        f6Desc: "İnternet kesildiğinde fabrikanız durmaz — verileriniz %100 size ait kalır.",
+        f6b1: "Harici bulut sunucularına sıfır bağımlılık; tamamen çevrimdışı çalışır.",
+        f6b2: "Kısıtlı drive.appdata kapsamı kullanır (kişisel dosyalarınızı göremez).",
+        f6b3: "Sürekli canlı senkronizasyon ve 7 günlük otomatik döngüsel günlük yedekleme.",
+        f6b4: "Telefon değiştirirken tek dokunuşla seçici veya tam bulut geri yükleme.",
+        f7Title: "Biyometrik Parmak İzi ve Mali Arşivleme",
+        f7Desc: "Kurumsal düzeyde finansal koruma ve yıllık muhasebe dönemi kapanışı.",
+        f7b1: "Hassas işlemler ve veri kurtarma için donanım parmak izi doğrulaması.",
+        f7b2: "Geçmiş yıl görüntüleyicili gerçek salt okunur Mali Yıl Arşivleme.",
+        f7b3: "Her yeni mali yıl için temiz fatura numarası sıfırlama.",
+        f7b4: "Seçici arşiv önizleme ve güvenli geri yükleme doğrulaması.",
+        f8Title: "Yerel Alarmlar ve 12 Dilli BiDi Motoru",
+        f8Desc: "Uluslararası ekipler için hassas zamanlama ve yerelleştirilmiş kullanım.",
+        f8b1: "Parti dinlendirme ve olgunlaştırma için cihaz yeniden başlatıldığında bile çalışan Android alarmları.",
+        f8b2: "Müşteri borç takibi ve hammadde siparişi için zamanlanmış hatırlatıcılar.",
+        f8b3: "Otomatik RTL/LTR düzen geçişi ile 12 dilde tam arayüz.",
+        f8b4: "Hatasız sayılar, kodlar ve para birimleri için sıkı bdi izolasyonu.",
+        indTitle: "Kimya ve Formülasyon Sektörleri İçin Tasarlandı",
+        indSub: "Esnek terminoloji ve çoklu varyant yapısı üretim hattınıza doğal olarak uyum sağlar.",
+        ind1Title: "🧼 Deterjan ve Temizlik Ürünleri",
+        ind1Desc: "Sıvı bulaşık deterjanı, çamaşır deterjanları, yüzey temizleyiciler ve dökme varil dağıtımı.",
+        ind2Title: "🎨 Boyalar, Reçineler ve Kaplamalar",
+        ind2Desc: "Baz formülasyonlar, pigment renklendirme katkıları, viskozite düzenleyiciler ve parti verim takibi.",
+        ind3Title: "🧴 Kozmetik ve Kişisel Bakım",
+        ind3Desc: "Şampuanlar, saç kremleri, losyonlar, koku varyantları ve koruyucu dozaj hassasiyeti.",
+        ind4Title: "⚗️ Parfüm ve Endüstriyel Kimyasallar",
+        ind4Desc: "Esansiyel yağ karışımları, dinlendirme alarmları, yapıştırıcılar ve özel kimyasal bileşimler.",
+        specTitle: "Teknik Özellikler ve Güvenli Güncellemeler",
+        spec1: "Platform: Android 7.0+ (API 24 - Android 15)",
+        spec2: "Paket Boyutu: ~6.1 MB (Hafif, hızlı yerel WebView + Java köprüleri)",
+        spec3: "İmza ve Bütünlük: Kalıcı kriptografik anahtar deposu — yerel verilerinizi kaybetmeden doğrudan önceki sürümlerin üzerine güncelleyin.",
+        spec4: "Gizlilik Garantisi: Sıfır telemetri takibi; bulut yedekleri yalnızca kişisel Google Drive appDataFolder klasörünüzde saklanır.",
+        dlBoxTitle: "ChemPilot'u Kullanmaya Hazır mısınız?",
+        dlBoxSub: "En son imzalı APK dosyasını doğrudan otomatik sürüm hattımızdan indirin."
+      },
+      fr: {
+        navPrivacy: "Confidentialité",
+        navDownload: "Télécharger APK",
+        allReleases: "Toutes les versions",
+        heroBadge: "Version Officielle v10.0 • APK Android Signé",
+        heroTitle: "ERP IA de Formulation, Stock et Comptabilité Bi-Devise pour l'Industrie Chimique",
+        heroSubtitle: "Conçu pour les usines de détergents, peintures, revêtements, parfums, cosmétiques et produits chimiques. Gérez vos formules, pertes de production, matières premières, facturation gros/détail, scan IA de factures et sauvegardes Google Drive — 100 % hors ligne.",
+        ctaPrimary: "⬇ Télécharger le dernier APK (Direct)",
+        ctaSecondary: "Notes de version & SHA-256",
+        trust1: "⚡ Fonctionnement 100 % Hors Ligne en Usine",
+        trust2: "🌍 12 Langues Mondiales + Moteur BiDi",
+        trust3: "🔒 Empreinte Biométrique & Verrouillage Fiscal",
+        trust4: "☁️ Synchronisation Privée Google Drive AppFolder",
+        featSectionTitle: "Chaque Détail Opérationnel Intégré dans un Seul Système",
+        featSectionSub: "Des fûts de matières premières en entrepôt jusqu'aux relevés clients et l'archivage fiscal annuel.",
+        f1Title: "Formulation Intelligente & Production",
+        f1Desc: "Gestion précise des lots chimiques avec mise à l'échelle dynamique et calcul des coûts en temps réel.",
+        f1b1: "Mise à l'échelle automatique des recettes selon le poids ou volume cible (kg, g, L, mL).",
+        f1b2: "Additifs de finition personnalisables (parfums, colorants, agents actifs) et sous-variantes.",
+        f1b3: "Suivi des déchets et pertes de production pour un coût unitaire réel.",
+        f1b4: "Déduction immédiate des matières premières du stock dès la fabrication du lot.",
+        f2Title: "Entrepôt Multi-Catégories & Gestion des Stocks",
+        f2Desc: "Suivi unifié des matières premières, emballages et produits finis.",
+        f2b1: "Prend en charge la vente à l'unité conditionnée et la vente en vrac au poids.",
+        f2b2: "Alertes automatiques de stock faible avant rupture des matières critiques.",
+        f2b3: "Journal complet des mouvements avec isolation numérique BiDi.",
+        f2b4: "Valorisation instantanée du stock total en devise principale et secondaire.",
+        f3Title: "Comptabilité Bi-Devise & Ventes",
+        f3Desc: "Moteur financier multi-devises adapté aux marchés à taux de change variables.",
+        f3b1: "Double tarification USD et devise locale avec recalcul instantané du taux.",
+        f3b2: "Catégories clients Gros et Détail avec sélection automatique des tarifs.",
+        f3b3: "Factures séquentielles (INV-0001), achats fournisseurs, paiements partiels et créances.",
+        f3b4: "Suivi de caisse, dépenses opérationnelles et analyse du bénéfice net.",
+        f4Title: "Scanner de Factures IA Gemini Vision",
+        f4Desc: "Éliminez la saisie manuelle en photographiant vos factures fournisseurs.",
+        f4b1: "Extrait automatiquement les désignations, quantités, poids et prix unitaires.",
+        f4b2: "Capture directe par caméra ou importation depuis la galerie.",
+        f4b3: "Vérification interactive avant validation en stock et compte fournisseur.",
+        f4b4: "Saisie vocale par microphone pour une utilisation rapide en atelier.",
+        f5Title: "Coffre-Fort Documentaire, PDF & WhatsApp",
+        f5Desc: "Archivage sans papier et communication client en un seul geste.",
+        f5b1: "Coffre-fort dédié aux reçus et fiches labo synchronisé avec Google Drive.",
+        f5b2: "Partage WhatsApp en un clic des factures et relevés de compte.",
+        f5b3: "Impression directe Android et génération de PDF professionnels.",
+        f5b4: "En-tête et logo d'entreprise personnalisables sur tous les documents.",
+        f6Title: "Hors Ligne d'Abord & Sauvegarde Privée Google Drive",
+        f6Desc: "Votre usine continue de tourner sans internet — vos données restent 100 % les vôtres.",
+        f6b1: "Aucune dépendance à des serveurs tiers ; fonctionne totalement hors ligne.",
+        f6b2: "Utilise uniquement le dossier caché drive.appdata (aucun accès à vos fichiers personnels).",
+        f6b3: "Synchronisation continue en direct et rotation automatique de 7 sauvegardes quotidiennes.",
+        f6b4: "Restauration cloud sélective ou complète en un clic.",
+        f7Title: "Empreinte Biométrique & Archivage Fiscal",
+        f7Desc: "Sécurité financière avancée et clôture annuelle des exercices.",
+        f7b1: "Authentification par empreinte digitale pour les opérations sensibles.",
+        f7b2: "Archivage fiscal en lecture seule avec consultation des années précédentes.",
+        f7b3: "Réinitialisation propre de la numérotation des factures chaque année.",
+        f7b4: "Aperçu sélectif des archives avant restauration.",
+        f8Title: "Alarmes Natives & Moteur BiDi 12 Langues",
+        f8Desc: "Planification précise et interface multilingue pour équipes internationales.",
+        f8b1: "Alarmes système Android persistantes après redémarrage pour la maturation des lots.",
+        f8b2: "Rappels programmés pour le suivi des créances clients et réapprovisionnements.",
+        f8b3: "Interface complète en 12 langues avec bascule automatique RTL/LTR.",
+        f8b4: "Isolation stricte <bdi> des chiffres, codes et devises.",
+        indTitle: "Adapté à Tous les Secteurs Chimiques",
+        indSub: "Une terminologie flexible et une structure multi-variantes adaptées à votre production.",
+        ind1Title: "🧼 Détergents & Nettoyants",
+        ind1Desc: "Liquide vaisselle, lessives, nettoyants sols, désinfectants et vente en vrac.",
+        ind2Title: "🎨 Peintures, Résines & Revêtements",
+        ind2Desc: "Bases de formulation, additifs pigmentaires, modificateurs de viscosité et rendements.",
+        ind3Title: "🧴 Cosmétiques & Soins",
+        ind3Desc: "Shampoings, après-shampoings, lotions, variantes parfumées et dosage des conservateurs.",
+        ind4Title: "⚗️ Parfums & Chimie Industrielle",
+        ind4Desc: "Assemblage d'huiles essentielles, alarmes de macération, adhésifs et composés spéciaux.",
+        specTitle: "Spécifications Techniques & Mises à Jour Sûres",
+        spec1: "Plateforme : Android 7.0+ (API 24 à Android 15)",
+        spec2: "Taille : ~6,1 Mo (Léger, rapide et économe en batterie)",
+        spec3: "Signature Cryptographique : Installez les mises à jour directement par-dessus l'ancienne version sans perdre vos données.",
+        spec4: "Garantie de Confidentialité : Zéro télémétrie ; sauvegardes stockées uniquement dans votre Google Drive appDataFolder.",
+        dlBoxTitle: "Prêt à Déployer ChemPilot ?",
+        dlBoxSub: "Téléchargez le dernier APK signé directement depuis notre canal officiel."
+      },
+      de: {
+        navPrivacy: "Datenschutz",
+        navDownload: "APK Herunterladen",
+        allReleases: "Alle Versionen",
+        heroBadge: "Offizielle Version v10.0 • Signierte Android-APK",
+        heroTitle: "KI-gestütztes Rezeptur-, Lager- und Doppelwährungs-ERP für die Chemieproduktion",
+        heroSubtitle: "Entwickelt für Waschmittel-, Farben-, Lack-, Parfüm-, Kosmetik- und Chemiewerke. Verwalten Sie Chargenrezepturen, Produktionsverluste, Rohstoffe, Groß-/Einzelhandelsrechnungen, KI-Rechnungsscan und verschlüsselte Google Drive-Backups — 100 % offline-fähig.",
+        ctaPrimary: "⬇ Neueste APK Direkt Herunterladen",
+        ctaSecondary: "Versionshinweise & SHA-256",
+        trust1: "⚡ 100 % Offline-Betrieb in der Produktion",
+        trust2: "🌍 12 Weltsprachen + BiDi-Engine",
+        trust3: "🔒 Fingerabdruck-Sperre & Geschäftsjahresarchiv",
+        trust4: "☁️ Privater Google Drive App-Ordner-Sync",
+        featSectionTitle: "Jedes Betriebliche Detail in Einem System Vereint",
+        featSectionSub: "Vom Rohstofffass im Lager bis zum Kundenkontoauszug und dem jährlichen Geschäftsjahresabschluss.",
+        f1Title: "Intelligente Chargenrezeptur & Produktion",
+        f1Desc: "Präzise chemische Chargenverwaltung mit dynamischer Skalierung und Echtzeit-Kostenkalkulation.",
+        f1b1: "Automatische Rezepturskalierung auf jedes Zielgewicht oder -volumen (kg, g, L, mL).",
+        f1b2: "Anpassbare Endadditive (Duftstoffe, Farbstoffe, Wirkverstärker) & Untervarianten.",
+        f1b3: "Erfassung von Produktionsverlusten und Schwund für exakte Stückkosten.",
+        f1b4: "Sofortiger Rohstoffabzug vom Lagerbestand bei Chargenausführung.",
+        f2Title: "Mehrkategorien-Lager & Bestandskontrolle",
+        f2Desc: "Einheitliche Bestandsführung für Rohchemikalien, Verpackungen und Fertigwaren.",
+        f2b1: "Unterstützt sowohl verpackte Stückverkäufe als auch lose Gewichtsverkäufe.",
+        f2b2: "Automatische Mindestbestandswarnungen vor Rohstoffengpässen.",
+        f2b3: "Vollständiges Lagerbewegungsbuch mit BiDi-isolierten Zahlenwerten.",
+        f2b4: "Sofortige Gesamtbewertung des Lagers in Erst- und Zweitwährung.",
+        f3Title: "Doppelwährungs-Buchhaltung & Verkauf",
+        f3Desc: "Integrierte Mehrwährungs-Finanzengine für schwankende Wechselkursmärkte.",
+        f3b1: "Doppelte Preisauszeichnung in USD und Landeswährung mit sofortiger Kursumrechnung.",
+        f3b2: "Groß- und Einzelhandelskundengruppen mit automatischer Preislistenauswahl.",
+        f3b3: "Fortlaufende Rechnungen (INV-0001), Lieferantenrechnungen, Teilzahlungen & Offene Posten.",
+        f3b4: "Kassenbuch, Betriebsausgaben und Nettogewinnanalyse.",
+        f4Title: "Gemini Vision KI-Rechnungsscanner",
+        f4Desc: "Vermeiden Sie manuelle Dateneingabe durch Abfotografieren von Lieferantenrechnungen.",
+        f4b1: "Erkennt Artikelnamen, Mengen, Gewichte und Stückpreise automatisch.",
+        f4b2: "Direkte Kameraaufnahme oder Galerieimport im Einkaufsbildschirm.",
+        f4b3: "Interaktive Prüfung vor der Buchung auf Lieferantenkonto und Lager.",
+        f4b4: "Spracheingabe per Mikrofon für schnelles Arbeiten in der Werkstatt.",
+        f5Title: "Dokumententresor, PDF & WhatsApp",
+        f5Desc: "Papierlose Dokumentenarchivierung und Kundenkommunikation mit einem Fingertipp.",
+        f5b1: "Eigener Dokumententresor für Belege und Laborblätter mit Google Drive-Sync.",
+        f5b2: "WhatsApp-Versand formatierter Rechnungen und Kontoauszüge mit einem Klick.",
+        f5b3: "Nativer Android-Druckmanager und saubere PDF-Erstellung.",
+        f5b4: "Anpassbares Firmenlogo und Briefkopf auf allen Ausdrucken.",
+        f6Title: "Offline-First & Privater Google Drive-Sync",
+        f6Desc: "Ihre Produktion läuft bei Internetausfall weiter — und Ihre Daten gehören zu 100 % Ihnen.",
+        f6b1: "Keine Abhängigkeit von externen Cloud-Servern; vollständig offline nutzbar.",
+        f6b2: "Nutzt nur den versteckten Bereich drive.appdata (kein Zugriff auf persönliche Dateien).",
+        f6b3: "Kontinuierliche Live-Synchronisation plus automatische 7-Tage-Backup-Rotation.",
+        f6b4: "Selektive oder vollständige Cloud-Wiederherstellung beim Gerätewechsel.",
+        f7Title: "Biometrischer Fingerabdruck & Geschäftsjahresarchiv",
+        f7Desc: "Finanzschutz auf Unternehmensniveau und geordneter Jahresabschluss.",
+        f7b1: "Hardware-Fingerabdruckauthentifizierung für kritische Aktionen.",
+        f7b2: "Schreibgeschützte Geschäftsjahresarchivierung mit historischer Jahresansicht.",
+        f7b3: "Saubere Zurücksetzung der Rechnungsnummern zu jedem neuen Geschäftsjahr.",
+        f7b4: "Selektive Archivvorschau und sichere Wiederherstellungsprüfung.",
+        f8Title: "Native Alarme & 12-Sprachen-BiDi-Engine",
+        f8Desc: "Präzise Zeitplanung und mehrsprachige Bedienung für internationale Teams.",
+        f8b1: "Exakte Android-Systemalarme (überstehen Neustarts) für Reife- und Aushärtezeiten.",
+        f8b2: "Geplante Erinnerungen für Kundenforderungen und Rohstoffnachbestellungen.",
+        f8b3: "Vollständige Oberfläche in 12 Sprachen mit automatischem RTL/LTR-Layoutwechsel.",
+        f8b4: "Strikte <bdi>-Isolierung für fehlerfreie Zahlen, Codes und Währungen.",
+        indTitle: "Entwickelt für Alle Chemie- und Formulierungsbranchen",
+        indSub: "Flexible Begriffe und Mehrvariantenstruktur passen sich Ihrer Produktionslinie an.",
+        ind1Title: "🧼 Wasch- & Reinigungsmittel",
+        ind1Desc: "Geschirrspülmittel, Waschmittel, Bodenreiniger, Desinfektionsmittel und Fassabfüllung.",
+        ind2Title: "🎨 Farben, Harze & Beschichtungen",
+        ind2Desc: "Basisrezepturen, Pigmentzusätze, Viskositätsregler und Chargenausbeute.",
+        ind3Title: "🧴 Kosmetik & Körperpflege",
+        ind3Desc: "Shampoos, Spülungen, Lotionen, Duftvarianten und präzise Konservierungsdosierung.",
+        ind4Title: "⚗️ Parfüms & Industriechemikalien",
+        ind4Desc: "Ätherische Ölmischungen, Reifealarme, Klebstoffe und Spezialchemikalien.",
+        specTitle: "Technische Daten & Sichere Updates",
+        spec1: "Plattform: Android 7.0+ (API 24 bis Android 15)",
+        spec2: "Paketgröße: ~6,1 MB (Leichtgewichtig, schnell und akkuschonend)",
+        spec3: "Signatur & Integrität: Fester kryptografischer Schlüssel — Updates direkt über bestehende Versionen installieren ohne Datenverlust.",
+        spec4: "Datenschutzgarantie: Null Telemetrie; Backups liegen ausschließlich in Ihrem privaten Google Drive appDataFolder.",
+        dlBoxTitle: "Bereit für ChemPilot?",
+        dlBoxSub: "Laden Sie die neueste signierte APK direkt über unsere Release-Pipeline herunter."
+      },
+      es: {
+        navPrivacy: "Política de Privacidad",
+        navDownload: "Descargar APK",
+        allReleases: "Todas las versiones",
+        heroBadge: "Versión Oficial v10.0 • APK Android Firmado",
+        heroTitle: "ERP con IA de Formulación, Inventario y Contabilidad Bimoneda para la Industria Química",
+        heroSubtitle: "Diseñado para fábricas de detergentes, pinturas, recubrimientos, perfumes, cosméticos y productos químicos. Gestione fórmulas por lote, mermas, materias primas, facturación mayorista/minorista, escaneo de facturas con IA y copias en Google Drive — 100 % sin conexión.",
+        ctaPrimary: "⬇ Descargar Último APK (Directo)",
+        ctaSecondary: "Notas de versión y SHA-256",
+        trust1: "⚡ Operación 100 % Sin Internet en Planta",
+        trust2: "🌍 12 Idiomas Globales + Motor BiDi",
+        trust3: "🔒 Huella Biométrica y Cierre Fiscal",
+        trust4: "☁️ Sincronización Privada en Google Drive",
+        featSectionTitle: "Cada Detalle Operativo Integrado en un Solo Sistema",
+        featSectionSub: "Desde los tambores de materia prima en almacén hasta los estados de cuenta y el archivo fiscal anual.",
+        f1Title: "Formulación Inteligente y Producción por Lotes",
+        f1Desc: "Gestión química de precisión con escalado dinámico y cálculo de costos en tiempo real.",
+        f1b1: "Escalado automático de recetas a cualquier peso o volumen objetivo (kg, g, L, mL).",
+        f1b2: "Aditivos finales personalizables (fragancias, colorantes, potenciadores) y subvariantes.",
+        f1b3: "Control de desperdicios y mermas de producción para un costo unitario real.",
+        f1b4: "Descuento inmediato de materias primas del inventario al ejecutar el lote.",
+        f2Title: "Almacén Multicategoría y Control de Stock",
+        f2Desc: "Inventario unificado de materias primas, envases y productos terminados.",
+        f2b1: "Soporta ventas por unidad envasada y ventas a granel por peso.",
+        f2b2: "Alertas automáticas de stock bajo antes de agotar insumos críticos.",
+        f2b3: "Libro completo de movimientos con aislamiento numérico BiDi.",
+        f2b4: "Valoración instantánea del inventario total en moneda principal y secundaria.",
+        f3Title: "Contabilidad Bimoneda y Ventas",
+        f3Desc: "Motor financiero multimoneda adaptado a mercados con tipo de cambio variable.",
+        f3b1: "Precios duales en USD y moneda local con recálculo instantáneo de tasa.",
+        f3b2: "Niveles de clientes Mayorista y Minorista con selección automática de tarifas.",
+        f3b3: "Facturas secuenciales (INV-0001), compras a proveedores, abonos y cuentas por cobrar.",
+        f3b4: "Control de caja, gastos operativos y análisis de utilidad neta.",
+        f4Title: "Escáner de Facturas con IA Gemini Vision",
+        f4Desc: "Elimine la captura manual fotografiando facturas de proveedores con su cámara.",
+        f4b1: "Extrae nombres de productos, cantidades, pesos y precios unitarios automáticamente.",
+        f4b2: "Captura directa con cámara o importación desde galería en compras.",
+        f4b3: "Revisión interactiva antes de registrar en almacén y cuenta del proveedor.",
+        f4b4: "Soporte de dictado por micrófono para agilizar el trabajo en planta.",
+        f5Title: "Bóveda de Documentos, PDF y WhatsApp",
+        f5Desc: "Archivo digital sin papel y comunicación con clientes en un toque.",
+        f5b1: "Bóveda dedicada para recibos y fichas de laboratorio sincronizada con Drive.",
+        f5b2: "Envío por WhatsApp en un toque de facturas y estados de cuenta.",
+        f5b3: "Impresión nativa en Android y generación limpia de archivos PDF.",
+        f5b4: "Encabezado y logotipo de empresa personalizables en documentos impresos.",
+        f6Title: "Offline-First y Sincronización Privada en Google Drive",
+        f6Desc: "Su fábrica nunca se detiene si cae internet — y sus datos son 100 % suyos.",
+        f6b1: "Cero dependencia de servidores externos; funciona totalmente sin conexión.",
+        f6b2: "Usa el permiso restringido drive.appdata (carpeta oculta sin acceso a archivos personales).",
+        f6b3: "Sincronización continua en vivo más rotación automática de 7 copias diarias.",
+        f6b4: "Restauración selectiva o total en un toque al cambiar de teléfono.",
+        f7Title: "Huella Biométrica y Archivo Fiscal",
+        f7Desc: "Protección financiera empresarial y cierre anual de ejercicios contables.",
+        f7b1: "Autenticación por huella dactilar para operaciones sensibles.",
+        f7b2: "Archivo fiscal de solo lectura con visor de años anteriores.",
+        f7b3: "Reinicio limpio de numeración de facturas en cada nuevo año fiscal.",
+        f7b4: "Vista previa selectiva del archivo y verificación segura de restauración.",
+        f8Title: "Alarmas Nativas y Motor BiDi de 12 Idiomas",
+        f8Desc: "Programación precisa y usabilidad localizada para equipos internacionales.",
+        f8b1: "Alarmas exactas de Android (persisten tras reinicios) para maduración de lotes.",
+        f8b2: "Recordatorios programados para cobro a clientes y reposición de insumos.",
+        f8b3: "Interfaz completa en 12 idiomas con cambio automático RTL/LTR.",
+        f8b4: "Aislamiento estricto <bdi> para números, códigos y monedas sin errores.",
+        indTitle: "Diseñado para Todos los Sectores Químicos",
+        indSub: "Terminología flexible y estructura multivariante adaptadas a su línea de producción.",
+        ind1Title: "🧼 Detergentes y Limpiadores",
+        ind1Desc: "Lavavajillas líquido, detergentes de ropa, limpiadores, desinfectantes y venta a granel.",
+        ind2Title: "🎨 Pinturas, Resinas y Recubrimientos",
+        ind2Desc: "Fórmulas base, aditivos pigmentarios, modificadores de viscosidad y rendimiento por lote.",
+        ind3Title: "🧴 Cosméticos y Cuidado Personal",
+        ind3Desc: "Champús, acondicionadores, lociones, variantes de fragancia y dosificación de conservantes.",
+        ind4Title: "⚗️ Perfumes y Química Industrial",
+        ind4Desc: "Mezcla de aceites esenciales, alarmas de maceración, adhesivos y compuestos químicos.",
+        specTitle: "Especificaciones Técnicas y Actualizaciones Seguras",
+        spec1: "Plataforma: Android 7.0+ (API 24 a Android 15)",
+        spec2: "Tamaño: ~6.1 MB (Ligero, rápido y eficiente en batería)",
+        spec3: "Firma e Integridad: Almacén de claves persistente — instale actualizaciones sobre versiones previas sin perder datos.",
+        spec4: "Garantía de Privacidad: Cero telemetría; copias guardadas exclusivamente en su Google Drive appDataFolder.",
+        dlBoxTitle: "¿Listo para Implementar ChemPilot?",
+        dlBoxSub: "Descargue el último APK firmado directamente desde nuestro canal oficial."
+      },
+      ru: {
+        navPrivacy: "Конфиденциальность",
+        navDownload: "Скачать APK",
+        allReleases: "Все релизы",
+        heroBadge: "Официальный релиз v10.0 • Подписанный Android APK",
+        heroTitle: "ИИ-система рецептур, склада и двухвалютного учета для химического производства",
+        heroSubtitle: "Создано для заводов и цехов моющих средств, красок, покрытий, парфюмерии, косметики и промышленной химии. Управляйте рецептурами партий, учетом потерь, сырьем, оптовыми и розничными накладными, ИИ-сканированием счетов и шифрованным резервным копированием в Google Drive — 100% автономно.",
+        ctaPrimary: "⬇ Скачать последний APK (Прямо)",
+        ctaSecondary: "Список изменений и SHA-256",
+        trust1: "⚡ 100% автономная работа на производстве",
+        trust2: "🌍 12 мировых языков + движок BiDi",
+        trust3: "🔒 Биометрия отпечатка и архив фискального года",
+        trust4: "☁️ Приватная синхронизация Google Drive AppFolder",
+        featSectionTitle: "Каждая производственная деталь в одной системе",
+        featSectionSub: "От бочек с сырьем на складе до актов сверки с клиентами и закрытия финансового года.",
+        f1Title: "Умные рецептуры партий и производство",
+        f1Desc: "Точный расчет химических замесов с динамическим масштабированием и себестоимостью в реальном времени.",
+        f1b1: "Автоматический пересчет рецептуры на любой целевой вес или объем (кг, г, л, мл).",
+        f1b2: "Настраиваемые финишные добавки (отдушки, красители, усилители) и подварианты.",
+        f1b3: "Учет производственных потерь и усушки для точной себестоимости единицы.",
+        f1b4: "Мгновенное списание сырья со склада при проведении партии.",
+        f2Title: "Многокатегорийный склад и контроль остатков",
+        f2Desc: "Единый учет сырья, тары/упаковки и готовой продукции.",
+        f2b1: "Поддержка продажи как фасованными единицами, так и на развес.",
+        f2b2: "Автоматические уведомления о низком остатке критического сырья.",
+        f2b3: "Полный журнал движения товаров с изоляцией чисел BiDi.",
+        f2b4: "Мгновенная оценка стоимости всего склада в основной и второй валюте.",
+        f3Title: "Двухвалютный учет и продажи",
+        f3Desc: "Встроенный мультивалютный финансовый модуль для рынков с меняющимся курсом.",
+        f3b1: "Двойные цены в USD и местной валюте с мгновенным пересчетом по курсу.",
+        f3b2: "Категории клиентов Опт и Розница с автовыбором прайс-листа.",
+        f3b3: "Последовательные счета (INV-0001), закупки у поставщиков, частичные оплаты и долги.",
+        f3b4: "Учет кассы, операционных расходов и анализ чистой прибыли.",
+        f4Title: "ИИ-сканер накладных Gemini Vision",
+        f4Desc: "Избавьтесь от ручного ввода, фотографируя бумажные накладные поставщиков.",
+        f4b1: "Автоматически распознает названия позиций, количество, вес и цену.",
+        f4b2: "Съемка камерой или загрузка из галереи прямо в окне закупки.",
+        f4b3: "Интерактивная проверка перед проведением на склад и счет поставщика.",
+        f4b4: "Голосовой ввод через микрофон для быстрой работы в цеху.",
+        f5Title: "Хранилище документов, PDF и WhatsApp",
+        f5Desc: "Безбумажный архив и отправка документов клиентам в одно касание.",
+        f5b1: "Хранилище сканов чеков и лабораторных листов с синхронизацией в Drive.",
+        f5b2: "Отправка счетов и актов сверки в WhatsApp одним нажатием.",
+        f5b3: "Встроенная печать Android и генерация PDF-документов.",
+        f5b4: "Настраиваемый логотип и шапка компании на печатных формах.",
+        f6Title: "Автономность и приватная синхронизация Google Drive",
+        f6Desc: "Производство не остановится без интернета — а данные принадлежат только вам.",
+        f6b1: "Полная независимость от внешних серверов; работает без интернета.",
+        f6b2: "Использует только скрытую папку drive.appdata (без доступа к личным файлам).",
+        f6b3: "Непрерывная живая синхронизация плюс 7-дневная ротация ежедневных бэкапов.",
+        f6b4: "Выборочное или полное восстановление из облака при смене телефона.",
+        f7Title: "Отпечаток пальца и архивирование фискального года",
+        f7Desc: "Надежная защита финансов и корректное закрытие отчетного года.",
+        f7b1: "Подтверждение отпечатком пальца для критических операций.",
+        f7b2: "Архив фискального года в режиме «только чтение» с просмотром истории.",
+        f7b3: "Чистый сброс нумерации счетов с началом нового финансового года.",
+        f7b4: "Выборочный предпросмотр архива перед восстановлением.",
+        f8Title: "Системные будильники и движок BiDi на 12 языков",
+        f8Desc: "Точное планирование процессов и локализация для международных команд.",
+        f8b1: "Точные системные сигналы Android (работают после перезагрузки) для созревания партий.",
+        f8b2: "Напоминания о возврате долгов клиентов и закупке сырья.",
+        f8b3: "Полный интерфейс на 12 языках с автопереключением RTL/LTR.",
+        f8b4: "Строгая изоляция <bdi> для безошибочного отображения цифр, кодов и валют.",
+        indTitle: "Подходит для всех отраслей химического производства",
+        indSub: "Гибкая терминология и система вариантов легко адаптируются под вашу линию.",
+        ind1Title: "🧼 Моющие и чистящие средства",
+        ind1Desc: "Средства для посуды, жидкие порошки, очистители, дезинфекторы и розлив в тару.",
+        ind2Title: "🎨 Краски, смолы и покрытия",
+        ind2Desc: "Базовые рецептуры, колеровочные добавки, модификаторы вязкости и выход партии.",
+        ind3Title: "🧴 Косметика и уход",
+        ind3Desc: "Шампуни, бальзамы, кремы, варианты отдушек и точная дозировка консервантов.",
+        ind4Title: "⚗️ Парфюмерия и промхимия",
+        ind4Desc: "Композиции эфирных масел, таймеры мацерации, клеи и спецсоставы.",
+        specTitle: "Технические характеристики и безопасные обновления",
+        spec1: "Платформа: Android 7.0+ (от API 24 до Android 15)",
+        spec2: "Размер пакета: ~6,1 МБ (быстрый, легкий и экономичный)",
+        spec3: "Цифровая подпись: Постоянный ключ шифрования — устанавливайте обновления поверх старой версии без потери данных.",
+        spec4: "Гарантия приватности: Без телеметрии; резервные копии хранятся только в вашем личном Google Drive appDataFolder.",
+        dlBoxTitle: "Готовы внедрить ChemPilot?",
+        dlBoxSub: "Скачайте актуальный подписанный APK напрямую из официального репозитория."
+      },
+      fa: {
+        navPrivacy: "حریم خصوصی",
+        navDownload: "دانلود APK",
+        allReleases: "همه نسخه‌ها",
+        heroBadge: "نسخه رسمی v10.0 • فایل APK امضاشده اندروید",
+        heroTitle: "سیستم جامع هوش مصنوعی فرمولاسیون، انبارداری و حسابداری دوارزی برای صنایع شیمیایی",
+        heroSubtitle: "طراحی‌شده برای کارگاه‌ها و کارخانه‌های شوینده، رنگ و رزین، عطر، آرایشی و بهداشتی و مواد شیمیایی صنعتی. مدیریت بچ‌های تولید، کنترل ضایعات، مواد اولیه، فاکتور عمده و خرده، اسکن فاکتور با هوش مصنوعی و پشتیبان‌گیری رمزنگاری‌شده Google Drive — ۱۰۰٪ آفلاین.",
+        ctaPrimary: "⬇ دانلود مستقیم آخرین نسخه APK",
+        ctaSecondary: "یادداشت انتشار و SHA-256",
+        trust1: "⚡ عملکرد ۱۰۰٪ آفلاین در محیط کارخانه",
+        trust2: "🌍 پشتیبانی از ۱۲ زبان زنده دنیا + موتور BiDi",
+        trust3: "🔒 قفل اثر انگشت و بایگانی سال مالی",
+        trust4: "☁️ همگام‌سازی خصوصی در پوشه مخفی Google Drive",
+        featSectionTitle: "تمام جزئیات عملیاتی کارخانه در یک سیستم یکپارچه",
+        featSectionSub: "از بشکه‌های مواد اولیه در انبار تا صورت‌حساب مشتریان و بستن سال مالی.",
+        f1Title: "فرمولاسیون هوشمند و مدیریت بچ تولید",
+        f1Desc: "کنترل دقیق درصد مواد اولیه و مقیاس‌دهی خودکار فرمول با محاسبه لحظه‌ای بهای تمام‌شده.",
+        f1b1: "تغییر مقیاس خودکار فرمول برای هر وزن یا حجم دلخواه (کیلوگرم، گرم، لیتر، میلی‌لیتر).",
+        f1b2: "افزودنی‌های نهایی قابل تنظیم (اسانس، رنگ، بهبوددهنده‌ها) و زیرگونه‌ها.",
+        f1b3: "ثبت ضایعات و افت تولید برای محاسبه دقیق قیمت تمام‌شده واقعی.",
+        f1b4: "کسر آنی و خودکار مواد اولیه از انبار پس از ثبت تولید.",
+        f2Title: "انبارداری چنددسته‌ای و کنترل موجودی",
+        f2Desc: "مدیریت یکپارچه مواد اولیه، ظروف بسته‌بندی و محصولات نهایی.",
+        f2b1: "پشتیبانی هم‌زمان از فروش بسته‌بندی و فروش فله‌ای (وزنی).",
+        f2b2: "هشدار خودکار کمبود موجودی پیش از اتمام مواد اولیه حیاتی.",
+        f2b3: "دفتر کل گردش کالا با ایزوله‌سازی اعداد و واحدها.",
+        f2b4: "ارزش‌گذاری لحظه‌ای کل موجودی انبار به ارز اصلی و ثانویه.",
+        f3Title: "حسابداری دوارزی و مدیریت فروش",
+        f3Desc: "موتور مالی دوارزی برای مدیریت دقیق نوسانات نرخ ارز.",
+        f3b1: "قیمت‌گذاری هم‌زمان دلاری و ارز محلی با به‌روزرسانی فوری نرخ ارز.",
+        f3b2: "دسته‌بندی مشتریان عمده و خرده با انتخاب خودکار لیست قیمت.",
+        f3b3: "صدور فاکتورهای سریالی (INV-0001)، فاکتور خرید، پرداخت‌های جزئی و دفتر بدهکاران.",
+        f3b4: "مدیریت صندوق، هزینه‌های جاری و تحلیل سود خالص.",
+        f4Title: "اسکنر فاکتور با هوش مصنوعی Gemini Vision",
+        f4Desc: "حذف ورود دستی اطلاعات با عکاسی از فاکتورهای کاغذی تأمین‌کنندگان.",
+        f4b1: "استخراج خودکار نام اقلام، مقادیر، اوزان و قیمت واحد.",
+        f4b2: "عکاسی مستقیم با دوربین یا انتخاب تصویر از گالری در بخش خرید.",
+        f4b3: "بازبینی تعاملی پیش از ثبت نهایی در حساب تأمین‌کننده و انبار.",
+        f4b4: "پشتیبانی از ورود صوتی با میکروفون برای سرعت عمل در کارگاه.",
+        f5Title: "گاوصندوق اسناد، چاپ PDF و اتوماسیون واتساپ",
+        f5Desc: "بایگانی دیجیتال اسناد و ارسال سریع صورت‌حساب برای مشتریان با یک لمس.",
+        f5b1: "گاوصندوق اختصاصی برای رسیدها و برگه‌های آزمایشگاه با همگام‌سازی Drive.",
+        f5b2: "ارسال مستقیم فاکتورها و صورت‌حساب‌ها در واتساپ با یک کلیک.",
+        f5b3: "چاپ مستقیم اندروید و تولید فایل‌های PDF استاندارد.",
+        f5b4: "امکان درج لوگو و سربرگ اختصاصی شرکت روی تمام چاپ‌ها.",
+        f6Title: "عملکرد آفلاین و پشتیبان‌گیری خصوصی Google Drive",
+        f6Desc: "با قطع اینترنت تولید متوقف نمی‌شود — و داده‌های شما ۱۰۰٪ در اختیار خودتان است.",
+        f6b1: "بدون وابستگی به سرورهای واسط؛ عملکرد کامل در حالت آفلاین.",
+        f6b2: "استفاده از دسترسی محدود drive.appdata (پوشه مخفی برنامه بدون دسترسی به فایل‌های شخصی).",
+        f6b3: "همگام‌سازی زنده به همراه ۷ نسخه پشتیبان روزانه چرخشی خودکار.",
+        f6b4: "بازیابی انتخابی یا کامل ابری هنگام تعویض گوشی.",
+        f7Title: "قفل اثر انگشت و بایگانی سال مالی",
+        f7Desc: "امنیت مالی در سطح سازمانی و بستن منظم دوره‌های حسابداری.",
+        f7b1: "تأیید هویت با اثر انگشت پیش از عملیات حساس و بازیابی اطلاعات.",
+        f7b2: "بایگانی فقط-خواندنی سال‌های مالی گذشته با قابلیت مشاهده سوابق.",
+        f7b3: "بازنشانی تمیز شماره فاکتورها در آغاز هر سال مالی جدید.",
+        f7b4: "پیش‌نمایش انتخابی آرشیو و بررسی امن پیش از بازیابی.",
+        f8Title: "هشدارهای سیستمی و پشتیبانی از ۱۲ زبان",
+        f8Desc: "زمان‌بندی دقیق فرآیندهای تولید و رابط کاربری چندزبانه.",
+        f8b1: "آلارم‌های دقیق اندروید (پایدار پس از راه‌اندازی مجدد گوشی) برای زمان عمل‌آوری و جاافتادن محصولات.",
+        f8b2: "یادآورهای زمان‌بندی‌شده برای پیگیری مطالبات مشتریان و سفارش مواد اولیه.",
+        f8b3: "رابط کامل به ۱۲ زبان دنیا با تغییر خودکار چیدمان راست‌به‌چپ و چپ‌به‌راست.",
+        f8b4: "جداسازی دقیق اعداد و کدها برای جلوگیری از به‌هم‌ریختگی نمایش.",
+        indTitle: "مناسب برای تمامی شاخه‌های صنایع شیمیایی",
+        indSub: "اصطلاحات انعطاف‌پذیر و ساختار چندمتغیره متناسب با خط تولید شما.",
+        ind1Title: "🧼 شوینده‌ها و پاک‌کننده‌ها",
+        ind1Desc: "مایع ظرفشویی، شوینده لباس، جرم‌گیرها، ضدعفونی‌کننده‌ها و فروش فله‌ای.",
+        ind2Title: "🎨 رنگ، رزین و پوشش‌ها",
+        ind2Desc: "فرمول‌های پایه، افزودنی‌های رنگدانه، اصلاح‌کننده‌های ویسکوزیته و راندمان تولید.",
+        ind3Title: "🧴 آرایشی و بهداشتی",
+        ind3Desc: "شامپو، نرم‌کننده، لوسیون، تنوع رایحه‌ها و دقت بالا در دوز مواد نگهدارنده.",
+        ind4Title: "⚗️ عطر و مواد شیمیایی صنعتی",
+        ind4Desc: "ترکیب اسانس‌ها، هشدارهای زمان جاافتادن، چسب‌ها و ترکیبات شیمیایی خاص.",
+        specTitle: "مشخصات فنی و به‌روزرسانی امن",
+        spec1: "پلتفرم: اندروید ۷.۰ به بالا (API 24 تا Android 15)",
+        spec2: "حجم برنامه: حدود ۶.۱ مگابایت (سبک، سریع و کم‌مصرف)",
+        spec3: "امضای دیجیتال ثابت: نسخه‌های جدید را مستقیماً روی نسخه قبلی نصب کنید بدون اینکه داده‌هایتان پاک شود.",
+        spec4: "تضمین حریم خصوصی: بدون هیچ‌گونه ردیابی؛ نسخه‌های پشتیبان فقط در پوشه مخفی Google Drive شما ذخیره می‌شوند.",
+        dlBoxTitle: "آماده استفاده از ChemPilot هستید؟",
+        dlBoxSub: "آخرین نسخه امضاشده APK را مستقیماً از مخزن رسمی دانلود کنید."
+      },
+      ur: {
+        navPrivacy: "رازداری کی پالیسی",
+        navDownload: "APK ڈاؤن لوڈ کریں",
+        allReleases: "تمام ورژنز",
+        heroBadge: "سرکاری ورژن v10.0 • دستخط شدہ Android APK",
+        heroTitle: "کیمیکل مینوفیکچرنگ کے لیے AI فارمولیشن، گودام اور دوہری کرنسی ERP سسٹم",
+        heroSubtitle: "ڈٹرجنٹ، پینٹ، کوٹنگز، پرفیوم، کاسمیٹکس اور صنعتی کیمیکل فیکٹریوں کے لیے تیار کردہ۔ بیچ فارمولے، ضیاع کا حساب، خام مال، تھوک و پرچون بلنگ، AI انوائس اسکیننگ اور خفیہ Google Drive بیک اپ — 100% آف لائن۔",
+        ctaPrimary: "⬇ تازہ ترین APK براہِ راست ڈاؤن لوڈ کریں",
+        ctaSecondary: "ریلیز نوٹس اور SHA-256",
+        trust1: "⚡ فیکٹری میں 100% آف لائن کام کرنے کی صلاحیت",
+        trust2: "🌍 12 عالمی زبانیں + BiDi انجن",
+        trust3: "🔒 فنگر پرنٹ لاک اور مالی سال آرکائیو",
+        trust4: "☁️ نجی Google Drive ایپ فولڈر سنک",
+        featSectionTitle: "آپ کی فیکٹری کی ہر تفصیل ایک ہی نظام میں",
+        featSectionSub: "گودام میں خام مال کے ڈرموں سے لے کر صارفین کے کھاتوں اور سالانہ مالی بندش تک۔",
+        f1Title: "اسمارٹ بیچ فارمولیشن اور پروڈکشن",
+        f1Desc: "متحرک اسکیلنگ اور فوری لاگت کے حساب کے ساتھ درست کیمیکل بیچ مینجمنٹ۔",
+        f1b1: "کسی بھی مطلوبہ وزن یا حجم (کلو، گرام، لیٹر، ملی لیٹر) کے مطابق فارمولے کی خودکار تبدیلی۔",
+        f1b2: "حسبِ منشاء حتمی اضافی اجزاء (خوشبو، رنگ، انہانسرز) اور ذیلی اقسام۔",
+        f1b3: "حقیقی فی یونٹ لاگت جاننے کے لیے پیداواری ضیاع کا ریکارڈ۔",
+        f1b4: "بیچ مکمل ہوتے ہی گودام سے خام مال کی فوری کٹوتی۔",
+        f2Title: "ملٹی کیٹیگری گودام اور اسٹاک کنٹرول",
+        f2Desc: "خام کیمیکلز، پیکنگ میٹریل اور تیار مال کا مربوط ریکارڈ۔",
+        f2b1: "پیک شدہ یونٹس اور کھلے وزن (بلک) دونوں طرح کی فروخت کی سہولت۔",
+        f2b2: "اہم خام مال ختم ہونے سے پہلے کم اسٹاک کی خودکار اطلاع۔",
+        f2b3: "BiDi عددی تحفظ کے ساتھ مکمل اسٹاک موومنٹ رجسٹر۔",
+        f2b4: "بنیادی اور ثانوی کرنسی میں کل اسٹاک کی فوری مالیت کا حساب۔",
+        f3Title: "دوہری کرنسی اکاؤنٹنگ اور سیلز",
+        f3Desc: "بدلتے ہوئے شرحِ تبادلہ کے بازاروں کے لیے دوہری کرنسی مالیاتی نظام۔",
+        f3b1: "ڈالر اور مقامی کرنسی میں بیک وقت قیمتیں اور فوری ریٹ تبدیلی۔",
+        f3b2: "تھوک اور پرچون گاہکوں کی درجہ بندی اور خودکار ریٹ لسٹ کا انتخاب۔",
+        f3b3: "تسلسل وار انوائسز (INV-0001)، سپلائر بل، جزوی ادائیگیاں اور ادھار کھاتہ۔",
+        f3b4: "کیش باکس، کاروباری اخراجات اور خالص منافع کا تجزیہ۔",
+        f4Title: "Gemini Vision AI انوائس اسکینر",
+        f4Desc: "سپلائرز کے کاغذی بلوں کی تصویر کھینچ کر دستی اندراج کی زحمت ختم کریں۔",
+        f4b1: "اشیاء کے نام، مقدار، وزن اور فی یونٹ قیمت کا خودکار اخراج۔",
+        f4b2: "خریداری اسکرین میں براہِ راست کیمرہ یا گیلری سے تصویر کا انتخاب۔",
+        f4b3: "اسٹاک اور سپلائر کھاتے میں درج کرنے سے پہلے جائزہ لینے کی سہولت۔",
+        f4b4: "ورکشاپ میں تیز رفتار کام کے لیے مائیکروفون وائس ان پٹ۔",
+        f5Title: "دستاویزات کی تجوری، PDF اور واٹس ایپ",
+        f5Desc: "کاغذ کے بغیر دستاویزات محفوظ کریں اور ایک کلک میں گاہکوں کو بل بھیجیں۔",
+        f5b1: "رسیدوں اور لیب شیٹس کے لیے مخصوص والٹ جو Google Drive سے منسلک ہے۔",
+        f5b2: "واٹس ایپ پر ایک کلک میں انوائس اور کھاتہ اسٹیٹمنٹ شیئر کریں۔",
+        f5b3: "اینڈرائیڈ پر براہِ راست پرنٹنگ اور صاف PDF فائلیں بنائیں۔",
+        f5b4: "پرنٹ شدہ دستاویزات پر کمپنی کا لوگو اور ہیڈر لگانے کی سہولت۔",
+        f6Title: "آف لائن فرسٹ اور نجی Google Drive سنک",
+        f6Desc: "انٹرنیٹ بند ہونے پر بھی آپ کی فیکٹری نہیں رکتی — اور آپ کا ڈیٹا 100% محفوظ رہتا ہے۔",
+        f6b1: "بیرونی سرورز پر کوئی انحصار نہیں؛ مکمل طور پر آف لائن کام کرتا ہے۔",
+        f6b2: "محدود drive.appdata اجازت استعمال کرتا ہے (ذاتی فائلوں تک کوئی رسائی نہیں)۔",
+        f6b3: "مسلسل لائیو سنک کے ساتھ 7 دنوں کا خودکار روزانہ بیک اپ۔",
+        f6b4: "فون تبدیل کرتے وقت ایک کلک میں مکمل یا منتخب ڈیٹا بحالی۔",
+        f7Title: "بائیومیٹرک فنگر پرنٹ اور مالی سال آرکائیو",
+        f7Desc: "اعلیٰ مالیاتی تحفظ اور سالانہ حساب کتاب کی منظم بندش۔",
+        f7b1: "حساس مالی امور اور ڈیٹا ریکوری سے قبل فنگر پرنٹ تصدیق۔",
+        f7b2: "گزشتہ مالی سالوں کا محفوظ ریڈ اونلی آرکائیو اور ریکارڈ معائنہ۔",
+        f7b3: "ہر نئے مالی سال کے آغاز پر انوائس نمبرنگ کی صاف ری سیٹ۔",
+        f7b4: "بحالی سے قبل آرکائیو کا منتخب جائزہ اور تصدیق۔",
+        f8Title: "سسٹم الارمز اور 12 زبانوں کا BiDi انجن",
+        f8Desc: "پیداواری مراحل کی درست وقت بندی اور کثیر لسانی سہولت۔",
+        f8b1: "فون ری اسٹارٹ ہونے کے بعد بھی کام کرنے والے اینڈرائیڈ الارمز۔",
+        f8b2: "گاہکوں سے وصولی اور خام مال منگوانے کی یاد دہانیاں۔",
+        f8b3: "خودکار RTL/LTR لے آؤٹ کے ساتھ 12 عالمی زبانوں میں مکمل انٹرفیس۔",
+        f8b4: "اعداد اور کرنسیوں کے درست دکھاوے کے لیے سخت BiDi آئسولیشن۔",
+        indTitle: "تمام کیمیکل اور فارمولیشن شعبوں کے لیے موزوں",
+        indSub: "لچکدار اصطلاحات اور ملٹی ویرینٹ ڈھانچہ آپ کی پروڈکشن لائن کے مطابق ڈھل جاتا ہے۔",
+        ind1Title: "🧼 ڈٹرجنٹ اور کلینرز",
+        ind1Desc: "برتن دھونے کا مائع، لانڈری ڈٹرجنٹ، فرش کلینر، جراثیم کش اور کھلی فروخت۔",
+        ind2Title: "🎨 پینٹس، رال اور کوٹنگز",
+        ind2Desc: "بنیادی فارمولے، رنگوں کے اضافی اجزاء، گاڑھا پن کنٹرول اور پیداواری اوسط۔",
+        ind3Title: "🧴 کاسمیٹکس اور پرسنل کیئر",
+        ind3Desc: "شیمپو، کنڈیشنر، لوشن، خوشبوؤں کی اقسام اور پریزرویٹوز کی درست مقدار۔",
+        ind4Title: "⚗️ پرفیومز اور صنعتی کیمیکلز",
+        ind4Desc: "عطر سازی، میچوریشن الارمز، چپکنے والے مادے اور خصوصی کیمیکل مرکبات۔",
+        specTitle: "تکنیکی تفصیلات اور محفوظ اپ ڈیٹس",
+        spec1: "پلیٹ فارم: Android 7.0+ (API 24 تا Android 15)",
+        spec2: "فائل سائز: تقریباً 6.1 MB (ہلکا، تیز رفتار اور بیٹری دوست)",
+        spec3: "ڈیجیٹل دستخط: مستقل سیکیورٹی کلید — پرانے ورژن کے اوپر براہِ راست اپ ڈیٹ کریں، کوئی ڈیٹا ضائع نہیں ہوگا۔",
+        spec4: "رازداری کی ضمانت: کوئی ٹریکنگ نہیں؛ بیک اپ صرف آپ کے ذاتی Google Drive appDataFolder میں محفوظ رہتے ہیں۔",
+        dlBoxTitle: "ChemPilot استعمال کرنے کے لیے تیار ہیں؟",
+        dlBoxSub: "ہماری سرکاری ریلیز پائپ لائن سے تازہ ترین دستخط شدہ APK براہِ راست ڈاؤن لوڈ کریں۔"
+      },
+      hi: {
+        navPrivacy: "गोपनीयता नीति",
+        navDownload: "APK डाउनलोड करें",
+        allReleases: "सभी रिलीज़",
+        heroBadge: "आधिकारिक रिलीज़ v10.0 • हस्ताक्षरित Android APK",
+        heroTitle: "रासायनिक निर्माण के लिए AI फॉर्मूलेशन, वेयरहाउस और डबल-करेंसी ERP",
+        heroSubtitle: "डिटर्जेंट, पेंट, कोटिंग्स, परफ्यूम, कॉस्मेटिक्स और औद्योगिक रसायन कारखानों के लिए निर्मित। बैच रेसिपी, अपशिष्ट ट्रैकिंग, कच्चा माल, थोक/खुदरा बिलिंग, AI इनवॉइस स्कैनिंग और एन्क्रिप्टेड Google Drive बैकअप — 100% ऑफ़लाइन।",
+        ctaPrimary: "⬇ नवीनतम APK सीधे डाउनलोड करें",
+        ctaSecondary: "रिलीज़ नोट्स और SHA-256",
+        trust1: "⚡ फ़ैक्टरी में 100% ऑफ़लाइन संचालन",
+        trust2: "🌍 12 वैश्विक भाषाएं + BiDi इंजन",
+        trust3: "🔒 बायोमेट्रिक फ़िंगरप्रिंट और वित्तीय वर्ष लॉक",
+        trust4: "☁️ निजी Google Drive ऐप-फ़ोल्डर सिंक",
+        featSectionTitle: "हर परिचालन विवरण एक ही प्रणाली में",
+        featSectionSub: "गोदाम में कच्चे माल के ड्रम से लेकर ग्राहक विवरण और वार्षिक वित्तीय संग्रह तक।",
+        f1Title: "स्मार्ट बैच फॉर्मूलेशन और उत्पादन",
+        f1Desc: "डायनेमिक स्केलिंग और रीयल-टाइम लागत गणना के साथ सटीक रासायनिक बैच प्रबंधन।",
+        f1b1: "किसी भी लक्षित वजन या मात्रा (kg, g, L, mL) के लिए स्वचालित बैच स्केलिंग।",
+        f1b2: "अनुकूलन योग्य फिनिशिंग एडिटिव्स (सुगंध, रंग, एन्हांसर) और उप-प्रकार।",
+        f1b3: "सटीक इकाई लागत के लिए उत्पादन अपशिष्ट और कमी ट्रैकिंग।",
+        f1b4: "बैच निष्पादन पर स्टॉक से कच्चे माल की तत्काल कटौती।",
+        f2Title: "मल्टी-कैटेगरी वेयरहाउस और स्टॉक नियंत्रण",
+        f2Desc: "कच्चे रसायनों, पैकेजिंग और तैयार माल की एकीकृत इन्वेंट्री ट्रैकिंग।",
+        f2b1: "पैकेज्ड यूनिट बिक्री और थोक/वजन-आधारित बिक्री दोनों का समर्थन।",
+        f2b2: "महत्वपूर्ण कच्चा माल समाप्त होने से पहले स्वचालित कम-स्टॉक अलर्ट।",
+        f2b3: "BiDi-आइसोलेटेड संख्यात्मक समीकरणों के साथ पूर्ण स्टॉक मूवमेंट लेजर।",
+        f2b4: "प्राथमिक और द्वितीयक मुद्राओं में कुल स्टॉक का तत्काल मूल्यांकन।",
+        f3Title: "डबल-करेंसी अकाउंटिंग और बिक्री",
+        f3Desc: "अस्थिर विनिमय दर बाजारों के लिए निर्मित मल्टी-करेंसी वित्तीय इंजन।",
+        f3b1: "तत्काल विनिमय-दर पुनर्गणना के साथ दोहरी USD और स्थानीय मुद्रा मूल्य निर्धारण।",
+        f3b2: "स्वचालित मूल्य-सूची चयन के साथ थोक और खुदरा ग्राहक स्तर।",
+        f3b3: "क्रमिक चालान (INV-0001), आपूर्तिकर्ता बिल, आंशिक भुगतान और ऋण बहीखाता।",
+        f3b4: "कैशबॉक्स, परिचालन व्यय और शुद्ध लाभ विश्लेषण।",
+        f4Title: "Gemini Vision AI इनवॉइस स्कैनर",
+        f4Desc: "अपने कैमरे से कागजी आपूर्तिकर्ता चालान स्कैन करके मैन्युअल डेटा प्रविष्टि समाप्त करें।",
+        f4b1: "आइटम के नाम, मात्रा, वजन और इकाई मूल्य स्वचालित रूप से निकालता है।",
+        f4b2: "खरीद स्क्रीन के अंदर सीधा कैमरा कैप्चर या गैलरी इमेज आयात।",
+        f4b3: "आपूर्तिकर्ता खातों और स्टॉक में पोस्ट करने से पहले इंटरैक्टिव समीक्षा।",
+        f4b4: "तेज़ हैंड्स-फ़्री वर्कशॉप इनपुट के लिए वॉयस माइक्रोफ़ोन समर्थन।",
+        f5Title: "दस्तावेज़ वॉल्ट, PDF और WhatsApp",
+        f5Desc: "पेपरलेस दस्तावेज़ संग्रह और एक-टैप ग्राहक संचार।",
+        f5b1: "Google Drive से सिंक किए गए स्कैन किए गए रसीदों और लैब शीट्स के लिए वॉल्ट।",
+        f5b2: "फ़ॉर्मेट किए गए चालान और ग्राहक विवरणों की एक-टैप WhatsApp शेयरिंग।",
+        f5b3: "नेटिव Android प्रिंट मैनेजर और स्वच्छ PDF निर्माण/शेयरिंग।",
+        f5b4: "मुद्रित दस्तावेज़ों पर अनुकूलन योग्य कंपनी ब्रांडिंग और लोगो हेडर।",
+        f6Title: "ऑफ़लाइन-फ़र्स्ट और निजी Google Drive सिंक",
+        f6Desc: "इंटरनेट बंद होने पर भी आपकी फ़ैक्टरी कभी नहीं रुकती — और आपका डेटा 100% आपका रहता है।",
+        f6b1: "बाहरी क्लाउड सर्वर पर शून्य निर्भरता; पूरी तरह से ऑफ़लाइन काम करता है।",
+        f6b2: "प्रतिबंधित drive.appdata स्कोप का उपयोग करता है (व्यक्तिगत फ़ाइलों तक कोई पहुंच नहीं)।",
+        f6b3: "निरंतर लाइव सिंक और 7-दिन का स्वचालित रोटेटिंग दैनिक बैकअप।",
+        f6b4: "फ़ोन बदलते समय एक-टैप चयनात्मक या पूर्ण क्लाउड पुनर्स्थापना।",
+        f7Title: "बायोमेट्रिक फ़िंगरप्रिंट और वित्तीय संग्रह",
+        f7Desc: "एंटरप्राइज़-स्तरीय वित्तीय सुरक्षा और वार्षिक लेखा अवधि समापन।",
+        f7b1: "संवेदनशील कार्यों और डेटा पुनर्प्राप्ति के लिए हार्डवेयर फ़िंगरप्रिंट प्रमाणीकरण।",
+        f7b2: "ऐतिहासिक वर्ष व्यूअर के साथ रीड-ओनली वित्तीय वर्ष संग्रह।",
+        f7b3: "प्रत्येक नए वित्तीय वर्ष के लिए स्वच्छ चालान अनुक्रम रीसेट।",
+        f7b4: "सुरक्षित पुनर्स्थापना सत्यापन और चयनात्मक संग्रह पूर्वावलोकन।",
+        f8Title: "नेटिव अलार्म और 12-भाषा BiDi इंजन",
+        f8Desc: "अंतर्राष्ट्रीय टीमों के लिए सटीक शेड्यूलिंग और स्थानीयकृत उपयोगिता।",
+        f8b1: "बैच क्योरिंग और एजिंग के लिए रीबूट के बाद भी काम करने वाले सटीक Android अलार्म।",
+        f8b2: "ग्राहक ऋण अनुवर्ती और कच्चे माल की पुनःपूर्ति के लिए निर्धारित अनुस्मारक।",
+        f8b3: "स्वचालित RTL/LTR लेआउट स्विचिंग के साथ 12 भाषाओं में पूर्ण इंटरफ़ेस।",
+        f8b4: "त्रुटि-मुक्त संख्याओं, कोड और मुद्राओं के लिए सख्त bdi अलगाव।",
+        indTitle: "सभी रासायनिक और फॉर्मूलेशन क्षेत्रों के लिए निर्मित",
+        indSub: "लचीली शब्दावली और मल्टी-वेरिएंट संरचना आपकी उत्पादन लाइन के अनुकूल होती है।",
+        ind1Title: "🧼 डिटर्जेंट और क्लीनर",
+        ind1Desc: "लिक्विड डिश सोप, लॉन्ड्री डिटर्जेंट, फ़्लोर क्लीनर, कीटाणुनाशक और थोक ड्रम वितरण।",
+        ind2Title: "🎨 पेंट, रेज़िन और कोटिंग्स",
+        ind2Desc: "बेस फॉर्मूलेशन, पिगमेंट एडिटिव्स, विस्कोसिटी मॉडिफ़ायर और बैच उपज ट्रैकिंग।",
+        ind3Title: "🧴 कॉस्मेटिक्स और पर्सनल केयर",
+        ind3Desc: "शैम्पू, कंडीशनर, लोशन, सुगंध वेरिएंट और प्रिजर्वेटिव खुराक की सटीकता।",
+        ind4Title: "⚗️ परफ्यूम और औद्योगिक रसायन",
+        ind4Desc: "एसेंशियल ऑयल ब्लेंडिंग, एजिंग अलार्म, एडहेसिव्स और कस्टम केमिकल कंपाउंडिंग।",
+        specTitle: "तकनीकी विनिर्देश और सुरक्षित अपडेट",
+        spec1: "प्लेटफ़ॉर्म: Android 7.0+ (API 24 से Android 15)",
+        spec2: "पैकेज आकार: ~6.1 MB (हल्का, तेज़ और बैटरी अनुकूल)",
+        spec3: "हस्ताक्षर और अखंडता: स्थायी क्रिप्टोग्राफ़िक कीस्टोर — डेटा खोए बिना सीधे पिछले संस्करणों पर अपडेट इंस्टॉल करें।",
+        spec4: "गोपनीयता गारंटी: शून्य टेलीमेट्री ट्रैकिंग; क्लाउड बैकअप केवल आपके निजी Google Drive appDataFolder में रहते हैं।",
+        dlBoxTitle: "ChemPilot उपयोग करने के लिए तैयार हैं?",
+        dlBoxSub: "हमारी स्वचालित रिलीज़ पाइपलाइन से सीधे नवीनतम हस्ताक्षरित APK डाउनलोड करें।"
+      },
+      zh: {
+        navPrivacy: "隐私政策",
+        navDownload: "下载 APK",
+        allReleases: "所有版本",
+        heroBadge: "官方正式版 v10.0 • 已签名 Android APK",
+        heroTitle: "面向化工生产的 AI 配方、仓储与双币种 ERP 管理系统",
+        heroSubtitle: "专为洗涤剂、涂料、油漆、香水、化妆品及工业化学品工厂打造。支持批次配方缩放、生产损耗追踪、原材料库存、批发/零售开票、AI 发票扫描及加密 Google Drive 备份——100% 离线优先运行。",
+        ctaPrimary: "⬇ 直接下载最新 APK",
+        ctaSecondary: "查看更新日志与 SHA-256",
+        trust1: "⚡ 车间 100% 离线优先运行",
+        trust2: "🌍 支持 12 种全球语言与双向排版引擎",
+        trust3: "🔒 指纹生物识别锁与财年只读归档",
+        trust4: "☁️ 私有 Google Drive 应用隐藏目录同步",
+        featSectionTitle: "将工厂运营的每一个细节融入同一系统",
+        featSectionSub: "从仓库原料桶入库到客户对账单及年度财务归档，全流程覆盖。",
+        f1Title: "智能批次配方与生产管理",
+        f1Desc: "精准化工批次配比，支持动态缩放与实时单位成本核算。",
+        f1b1: "按任意目标重量或体积（kg、g、L、mL）自动缩放配方。",
+        f1b2: "可自定义后添加剂（香精、色素、增效剂）及多规格子变体。",
+        f1b3: "生产损耗与缩水追踪，精准核算真实单位成本。",
+        f1b4: "执行生产批次后自动从仓库扣减对应原材料库存。",
+        f2Title: "多品类仓库与库存控制",
+        f2Desc: "统一管理化工原料、包装容器及成品库存。",
+        f2b1: "同时支持按包装件数销售与按净重散装销售。",
+        f2b2: "关键原材料低库存自动预警，防止停产断料。",
+        f2b3: "完整库存流水账，采用 BiDi 隔离确保数字与单位显示准确。",
+        f2b4: "按主币种与辅币种实时评估仓库总资产价值。",
+        f3Title: "双币种财务核算与销售管理",
+        f3Desc: "专为汇率波动市场设计的双币种财务引擎。",
+        f3b1: "美元与本地货币双标价，汇率变动时自动重算。",
+        f3b2: "批发与零售客户分级，开单自动匹配对应价格表。",
+        f3b3: "连续编号销售单（INV-0001）、采购单、分期收付款及往来账款。",
+        f3b4: "现金流、运营费用及净利润多维统计分析。",
+        f4Title: "Gemini Vision AI 发票扫描仪",
+        f4Desc: "用手机拍摄纸质供应商发票即可自动录入，告别繁琐手工输入。",
+        f4b1: "自动提取物料名称、数量、重量及单价信息。",
+        f4b2: "采购界面直接调用相机拍照或从相册导入发票图片。",
+        f4b3: "入账前支持交互式核对，一键计入供应商账款与库存。",
+        f4b4: "支持麦克风语音输入，提升车间操作效率。",
+        f5Title: "文档保险箱、PDF 打印与 WhatsApp 分享",
+        f5Desc: "无纸化单据归档与一键客户沟通。",
+        f5b1: "专用文档保险箱保存发票照片与化验单，并自动同步至 Google Drive。",
+        f5b2: "一键通过 WhatsApp 发送格式化发票与客户对账单。",
+        f5b3: "原生 Android 打印管理与高清 PDF 导出分享。",
+        f5b4: "支持在所有打印单据上自定义企业徽标与抬头。",
+        f6Title: "离线优先与私有 Google Drive 同步",
+        f6Desc: "断网不影响工厂正常生产——且所有数据 100% 归您个人所有。",
+        f6b1: "不依赖任何第三方云服务器，完全支持离线运行。",
+        f6b2: "仅申请受限的 drive.appdata 权限（应用专属隐藏文件夹，无法访问个人文件）。",
+        f6b3: "持续实时云同步外加 7 天自动轮换每日备份。",
+        f6b4: "更换手机时一键选择性或全量恢复云端数据。",
+        f7Title: "生物识别指纹锁与财年归档",
+        f7Desc: "企业级财务安全防护与规范的年度结账机制。",
+        f7b1: "敏感操作与数据恢复前需通过硬件指纹验证。",
+        f7b2: "真正的只读财年归档与历史年度账套查阅模式。",
+        f7b3: "新财年开启时自动重置干净的发票序列号。",
+        f7b4: "支持归档数据选择性预览与安全恢复校验。",
+        f8Title: "原生后台闹钟与 12 种语言 BiDi 引擎",
+        f8Desc: "精准的生产工艺计时与国际化多语言支持。",
+        f8b1: "精确 Android 系统闹钟（重启手机后依然有效），用于熟化与陈化计时。",
+        f8b2: "客户回款跟进与原料补货定时提醒。",
+        f8b3: "完整 12 种语言界面，支持 RTL/LTR 布局自动切换。",
+        f8b4: "严格的数字与货币 <bdi> 隔离，杜绝方向错乱。",
+        indTitle: "广泛适用于各类化工与配方制造领域",
+        indSub: "灵活的行业术语与多变体结构自然契合您的生产线。",
+        ind1Title: "🧼 洗涤剂与清洁用品",
+        ind1Desc: "洗洁精、洗衣液、地板清洁剂、消毒液及大桶散装分销。",
+        ind2Title: "🎨 涂料、树脂与油漆",
+        ind2Desc: "基础配方、色浆调色添加剂、粘度调节剂及批次得率核算。",
+        ind3Title: "🧴 化妆品与个人护理",
+        ind3Desc: "洗发水、护发素、乳液、香型变体及防腐剂精准配比。",
+        ind4Title: "⚗️ 香水与工业化学品",
+        ind4Desc: "精油调配、陈化熟化提醒、胶粘剂及定制化工复配。",
+        specTitle: "技术规格与安全更新保障",
+        spec1: "运行平台：Android 7.0 及以上（API 24 至 Android 15）",
+        spec2: "安装包体积：约 6.1 MB（轻量极速，省电省内存）",
+        spec3: "数字签名一致性：采用固定加密密钥库签名——可直接覆盖安装新版本，本地数据完整保留。",
+        spec4: "隐私安全承诺：零遥测追踪；云端备份仅保存在您个人 Google Drive 的 appDataFolder 中。",
+        dlBoxTitle: "准备好在您的工厂部署 ChemPilot 了吗？",
+        dlBoxSub: "直接从官方自动发布通道下载最新已签名 APK 安装包。"
+      },
+      pt: {
+        navPrivacy: "Política de Privacidade",
+        navDownload: "Baixar APK",
+        allReleases: "Todas as versões",
+        heroBadge: "Lançamento Oficial v10.0 • APK Android Assinado",
+        heroTitle: "ERP com IA de Formulação, Estoque e Contabilidade Bimoeda para Indústria Química",
+        heroSubtitle: "Desenvolvido para fábricas de detergentes, tintas, revestimentos, perfumes, cosméticos e produtos químicos industriais. Gerencie receitas por lote, perdas, matérias-primas, faturamento atacado/varejo, leitura de faturas com IA e backups criptografados no Google Drive — 100% offline.",
+        ctaPrimary: "⬇ Baixar Último APK (Direto)",
+        ctaSecondary: "Notas da Versão & SHA-256",
+        trust1: "⚡ Operação 100% Offline na Fábrica",
+        trust2: "🌍 12 Idiomas Globais + Motor BiDi",
+        trust3: "🔒 Impressão Digital e Arquivo Fiscal",
+        trust4: "☁️ Sincronização Privada no Google Drive",
+        featSectionTitle: "Cada Detalhe Operacional Integrado em um Único Sistema",
+        featSectionSub: "Dos tambores de matéria-prima no estoque aos extratos de clientes e fechamento fiscal anual.",
+        f1Title: "Formulação Inteligente e Produção por Lotes",
+        f1Desc: "Gestão química precisa com escalonamento dinâmico e cálculo de custos em tempo real.",
+        f1b1: "Escalonamento automático de receitas para qualquer peso ou volume alvo (kg, g, L, mL).",
+        f1b2: "Aditivos finais personalizáveis (fragrâncias, corantes, potencializadores) e subvariantes.",
+        f1b3: "Controle de perdas e quebras de produção para custo unitário real.",
+        f1b4: "Baixa imediata de matérias-primas do estoque ao executar o lote.",
+        f2Title: "Almoxarifado Multicategoria e Controle de Estoque",
+        f2Desc: "Rastreamento unificado de matérias-primas, embalagens e produtos acabados.",
+        f2b1: "Suporta vendas por unidade embalada e vendas a granel por peso.",
+        f2b2: "Alertas automáticos de estoque baixo antes que insumos críticos acabem.",
+        f2b3: "Livro completo de movimentações com isolamento numérico BiDi.",
+        f2b4: "Avaliação instantânea do estoque total na moeda principal e secundária.",
+        f3Title: "Contabilidade Bimoeda e Vendas",
+        f3Desc: "Motor financeiro multimoeda adaptado para mercados com câmbio variável.",
+        f3b1: "Preços duplos em USD e moeda local com recálculo instantâneo da taxa.",
+        f3b2: "Categorias de clientes Atacado e Varejo com seleção automática de tabela de preços.",
+        f3b3: "Faturas sequenciais (INV-0001), compras de fornecedores, pagamentos parciais e crediário.",
+        f3b4: "Controle de caixa, despesas operacionais e análise de lucro líquido.",
+        f4Title: "Scanner de Faturas com IA Gemini Vision",
+        f4Desc: "Elimine a digitação manual fotografando faturas de fornecedores com sua câmera.",
+        f4b1: "Extrai nomes de itens, quantidades, pesos e preços unitários automaticamente.",
+        f4b2: "Captura direta pela câmera ou importação da galeria na tela de compras.",
+        f4b3: "Revisão interativa antes de lançar no estoque e na conta do fornecedor.",
+        f4b4: "Suporte a entrada por voz via microfone para agilidade na fábrica.",
+        f5Title: "Cofre de Documentos, PDF e WhatsApp",
+        f5Desc: "Arquivamento digital sem papel e comunicação com clientes em um toque.",
+        f5b1: "Cofre dedicado para recibos e fichas técnicas sincronizado com o Drive.",
+        f5b2: "Envio por WhatsApp em um toque de faturas e extratos de clientes.",
+        f5b3: "Impressão nativa Android e geração limpa de arquivos PDF.",
+        f5b4: "Cabeçalho e logotipo da empresa personalizáveis nos documentos impressos.",
+        f6Title: "Offline-First e Backup Privado no Google Drive",
+        f6Desc: "Sua fábrica nunca para se a internet cair — e seus dados são 100% seus.",
+        f6b1: "Zero dependência de servidores externos; funciona totalmente offline.",
+        f6b2: "Usa o escopo restrito drive.appdata (pasta oculta sem acesso a arquivos pessoais).",
+        f6b3: "Sincronização contínua ao vivo mais rotação automática de 7 backups diários.",
+        f6b4: "Restauração seletiva ou completa em um toque ao trocar de celular.",
+        f7Title: "Impressão Digital Biométrica e Arquivo Fiscal",
+        f7Desc: "Proteção financeira empresarial e encerramento anual de exercícios.",
+        f7b1: "Autenticação por impressão digital para ações sensíveis e recuperação de dados.",
+        f7b2: "Arquivamento fiscal somente leitura com visualizador de anos anteriores.",
+        f7b3: "Reinicialização limpa da numeração de faturas a cada novo ano fiscal.",
+        f7b4: "Pré-visualização seletiva do arquivo e verificação segura de restauração.",
+        f8Title: "Alarmes Nativos e Motor BiDi de 12 Idiomas",
+        f8Desc: "Agendamento preciso e usabilidade localizada para equipes internacionais.",
+        f8b1: "Alarmes exatos do sistema Android (persistem após reinicialização) para cura de lotes.",
+        f8b2: "Lembretes agendados para cobrança de clientes e reposição de insumos.",
+        f8b3: "Interface completa em 12 idiomas com alternância automática RTL/LTR.",
+        f8b4: "Isolamento estrito <bdi> para números, códigos e moedas sem erros.",
+        indTitle: "Projetado para Todos os Setores Químicos",
+        indSub: "Terminologia flexível e estrutura multivariante adaptadas à sua linha de produção.",
+        ind1Title: "🧼 Detergentes e Limpeza",
+        ind1Desc: "Detergente líquido, lava-roupas, limpadores, desinfetantes e distribuição a granel.",
+        ind2Title: "🎨 Tintas, Resinas e Revestimentos",
+        ind2Desc: "Formulações base, aditivos pigmentares, modificadores de viscosidade e rendimento.",
+        ind3Title: "🧴 Cosméticos e Cuidados Pessoais",
+        ind3Desc: "Shampoos, condicionadores, loções, variantes de fragrância e dosagem de conservantes.",
+        ind4Title: "⚗️ Perfumes e Química Industrial",
+        ind4Desc: "Mistura de óleos essenciais, alarmes de maceração, adesivos e compostos químicos.",
+        specTitle: "Especificações Técnicas e Atualizações Seguras",
+        spec1: "Plataforma: Android 7.0+ (API 24 ao Android 15)",
+        spec2: "Tamanho: ~6,1 MB (Leve, rápido e econômico na bateria)",
+        spec3: "Assinatura e Integridade: Chave criptográfica persistente — instale atualizações sobre versões anteriores sem perder dados.",
+        spec4: "Garantia de Privacidade: Zero telemetria; backups salvos exclusivamente no seu Google Drive appDataFolder.",
+        dlBoxTitle: "Pronto para Implantar o ChemPilot?",
+        dlBoxSub: "Baixe o último APK assinado diretamente do nosso canal oficial."
+      }
+    };
+
+    const langSelect = document.getElementById("langSelect");
+    const langPills = document.getElementById("langPills");
+
+    LANGUAGES.forEach(lang => {
+      const opt = document.createElement("option");
+      opt.value = lang.code;
+      opt.textContent = lang.name;
+      langSelect.appendChild(opt);
+
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "lang-pill";
+      pill.dataset.lang = lang.code;
+      pill.textContent = lang.name;
+      pill.addEventListener("click", () => applyLanguage(lang.code));
+      langPills.appendChild(pill);
+    });
+
+    function applyLanguage(code) {
+      const langObj = LANGUAGES.find(l => l.code === code) || LANGUAGES[0];
+      const dict = I18N[langObj.code] || I18N.en;
+
+      document.documentElement.lang = langObj.code;
+      document.documentElement.dir = langObj.dir;
+      langSelect.value = langObj.code;
+
+      document.querySelectorAll(".lang-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === langObj.code);
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        } else if (I18N.en[key]) {
+          el.textContent = I18N.en[key];
+        }
+      });
+
+      try {
+        localStorage.setItem("chempilot_site_lang", langObj.code);
+      } catch (e) {}
+    }
+
+    langSelect.addEventListener("change", e => applyLanguage(e.target.value));
+
+    (function initLanguage() {
+      let initial = "en";
+      try {
+        const saved = localStorage.getItem("chempilot_site_lang");
+        if (saved && LANGUAGES.some(l => l.code === saved)) {
+          initial = saved;
+        }
+      } catch (e) {}
+      applyLanguage(initial);
+    })();
+  </script>
+</body>
+</html>
