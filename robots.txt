@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kserithaer-cyber.github.io/chempilot-site/sitemap.xml
