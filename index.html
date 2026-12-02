@@ -157,6 +157,18 @@
       border-radius: 13px;
     }
 
+    .mirror-note {
+      margin-top: -18px;
+      margin-bottom: 28px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .mirror-note a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
     /* Quick Language Bar */
     .lang-strip {
       background: rgba(14, 23, 41, 0.7);
@@ -245,7 +257,7 @@
       justify-content: center;
       gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 34px;
+      margin-bottom: 30px;
     }
 
     .trust-grid {
@@ -475,12 +487,12 @@
     <div class="container nav-inner">
       <a href="#top" class="brand">
         <span class="brand-icon">CP</span>
-        <span>ChemPilot <small style="font-size:0.75rem;color:var(--primary);font-weight:700;">v10.0</small></span>
+        <span>ChemPilot <small style="font-size:0.75rem;color:var(--primary);font-weight:700;">v10.1.1</small></span>
       </a>
       <div class="nav-actions">
         <select id="langSelect" class="lang-select" aria-label="Language Selector"></select>
         <a href="privacy.html" class="btn btn-secondary" data-i18n="navPrivacy">Privacy Policy</a>
-        <a href="https://github.com/kserithaer-cyber/chempilot-site/releases/latest/download/ChemPilot-latest.apk" class="btn btn-primary" data-i18n="navDownload">Download APK</a>
+        <a href="https://chempilot-download.kserithaer.workers.dev" class="btn btn-primary" data-i18n="navDownload">Download APK</a>
       </div>
     </div>
     <div class="lang-strip">
@@ -492,18 +504,21 @@
   <main id="top">
     <section class="hero">
       <div class="container">
-        <div class="hero-badge" data-i18n="heroBadge">Official Release v10.0 • Signed Android APK</div>
+        <div class="hero-badge" data-i18n="heroBadge">Official Release v10.1.1 • Signed Android APK</div>
         <h1 data-i18n="heroTitle">Complete AI Formulation, Warehouse &amp; Dual-Currency ERP for Chemical Manufacturing</h1>
         <p data-i18n="heroSubtitle">
           Built for detergent, paint, coating, perfume, cosmetic, and industrial chemical factories. Manage batch recipes, waste tracking, raw materials, wholesale/retail invoicing, AI invoice scanning, and encrypted Google Drive backups — 100% offline-first.
         </p>
         <div class="hero-cta">
-          <a href="https://github.com/kserithaer-cyber/chempilot-site/releases/latest/download/ChemPilot-latest.apk" class="btn btn-primary btn-lg" data-i18n="ctaPrimary">
+          <a href="https://chempilot-download.kserithaer.workers.dev" class="btn btn-primary btn-lg" data-i18n="ctaPrimary">
             ⬇ Download Latest APK (Direct)
           </a>
           <a href="https://github.com/kserithaer-cyber/chempilot-site/releases/latest" target="_blank" rel="noopener" class="btn btn-secondary btn-lg" data-i18n="ctaSecondary">
             View Release Notes &amp; SHA-256
           </a>
+        </div>
+        <div class="mirror-note">
+          <a href="https://github.com/kserithaer-cyber/chempilot-site/releases/latest/download/ChemPilot-latest.apk" data-i18n="mirrorDownload">Mirror Download (GitHub)</a>
         </div>
         <div class="trust-grid">
           <div class="trust-item" data-i18n="trust1">⚡ 100% Offline-First Factory Operation</div>
@@ -538,6 +553,19 @@
 
           <!-- 2 -->
           <article class="card">
+            <div class="card-icon">⚙️</div>
+            <h3 data-i18n="f9Title">Four Flexible Operational Modes</h3>
+            <p data-i18n="f9Desc">Adapts effortlessly to any scale — from full industrial plants to lean formulation workshops.</p>
+            <ul>
+              <li data-i18n="f9b1">Hybrid Mode: Complete manufacturing, raw material stock, packaging, and finished goods control.</li>
+              <li data-i18n="f9b2">Bulk / Weight-Only Sales Mode: Direct batch production and wholesale/retail distribution by net weight.</li>
+              <li data-i18n="f9b3">Packaged Unit Sales Mode: Manage filled containers, packaging items, and unit pricing tiers.</li>
+              <li data-i18n="f9b4">Simple Workshop Mode: Calculate batch costs, material prices, and profit margins without inventory tracking overhead.</li>
+            </ul>
+          </article>
+
+          <!-- 3 -->
+          <article class="card">
             <div class="card-icon">🏭</div>
             <h3 data-i18n="f2Title">Multi-Category Warehouse &amp; Stock Control</h3>
             <p data-i18n="f2Desc">Unified inventory tracking across raw chemicals, packaging containers, and finished goods.</p>
@@ -549,7 +577,7 @@
             </ul>
           </article>
 
-          <!-- 3 -->
+          <!-- 4 -->
           <article class="card">
             <div class="card-icon">💱</div>
             <h3 data-i18n="f3Title">Dual-Currency Accounting &amp; Sales</h3>
@@ -562,7 +590,7 @@
             </ul>
           </article>
 
-          <!-- 4 -->
+          <!-- 5 -->
           <article class="card">
             <div class="card-icon">🤖</div>
             <h3 data-i18n="f4Title">Gemini Vision AI Invoice Scanner</h3>
@@ -575,7 +603,7 @@
             </ul>
           </article>
 
-          <!-- 5 -->
+          <!-- 6 -->
           <article class="card">
             <div class="card-icon">🗂️</div>
             <h3 data-i18n="f5Title">Document Vault, PDF &amp; WhatsApp</h3>
@@ -588,7 +616,7 @@
             </ul>
           </article>
 
-          <!-- 6 -->
+          <!-- 7 -->
           <article class="card">
             <div class="card-icon">☁️</div>
             <h3 data-i18n="f6Title">Offline-First &amp; Private Google Drive Sync</h3>
@@ -601,7 +629,7 @@
             </ul>
           </article>
 
-          <!-- 7 -->
+          <!-- 8 -->
           <article class="card">
             <div class="card-icon">🛡️</div>
             <h3 data-i18n="f7Title">Biometric Fingerprint &amp; Fiscal Archiving</h3>
@@ -614,7 +642,7 @@
             </ul>
           </article>
 
-          <!-- 8 -->
+          <!-- 9 -->
           <article class="card">
             <div class="card-icon">⏰</div>
             <h3 data-i18n="f8Title">Native Alarms &amp; 12-Language BiDi Engine</h3>
@@ -623,7 +651,7 @@
               <li data-i18n="f8b1">Exact Android system alarms surviving device reboots for batch curing &amp; aging.</li>
               <li data-i18n="f8b2">Scheduled reminders for customer debt follow-ups and raw material restocking.</li>
               <li data-i18n="f8b3">Full interface in 12 languages with automatic RTL/LTR layout switching.</li>
-              <li data-i18n="f8b4">Strict &lt;bdi dir="ltr"&gt; isolation for error-free numbers, codes, and currencies.</li>
+              <li data-i18n="f8b4">Strict bidirectional isolation for error-free numbers, units, codes, and currencies.</li>
             </ul>
           </article>
         </div>
@@ -665,19 +693,20 @@
           <div>
             <h2 style="margin-bottom:14px;" data-i18n="specTitle">Technical Specifications &amp; Safe Updates</h2>
             <ul class="spec-list">
-              <li data-i18n="spec1"><strong>Platform:</strong> Android 7.0+ (API 24 to Android 15)</li>
-              <li data-i18n="spec2"><strong>Package Size:</strong> ~6.1 MB (Lightweight, fast native WebView + Java bridges)</li>
-              <li data-i18n="spec3"><strong>Signing &amp; Integrity:</strong> Persistent cryptographic keystore — install updates directly over previous versions without losing local data.</li>
-              <li data-i18n="spec4"><strong>Privacy Guarantee:</strong> Zero telemetry tracking; cloud backups reside strictly inside your personal Google Drive appDataFolder.</li>
+              <li data-i18n="spec1">Platform: Android 7.0+ (API 24 to Android 15)</li>
+              <li data-i18n="spec2">Package Size: ~6.1 MB (Lightweight, fast native WebView + Java bridges)</li>
+              <li data-i18n="spec3">Signing &amp; Integrity: Persistent cryptographic keystore — install updates directly over previous versions without losing local data.</li>
+              <li data-i18n="spec4">Privacy Guarantee: Zero telemetry tracking; cloud backups reside strictly inside your personal Google Drive appDataFolder.</li>
             </ul>
           </div>
           <div class="download-box">
             <h3 data-i18n="dlBoxTitle">Ready to Deploy ChemPilot?</h3>
             <p data-i18n="dlBoxSub">Download the latest signed APK directly from our automated release pipeline.</p>
-            <a href="https://github.com/kserithaer-cyber/chempilot-site/releases/latest/download/ChemPilot-latest.apk" class="btn btn-primary btn-lg" style="width:100%;margin-bottom:10px;" data-i18n="ctaPrimary">
+            <a href="https://chempilot-download.kserithaer.workers.dev" class="btn btn-primary btn-lg" style="width:100%;margin-bottom:10px;" data-i18n="ctaPrimary">
               ⬇ Download Latest APK (Direct)
             </a>
             <div style="font-size:0.82rem;color:var(--muted);">
+              <a href="https://github.com/kserithaer-cyber/chempilot-site/releases/latest/download/ChemPilot-latest.apk" style="text-decoration:underline;" data-i18n="mirrorDownload">Mirror Download (GitHub)</a> •
               <a href="privacy.html" style="text-decoration:underline;" data-i18n="navPrivacy">Privacy Policy</a> •
               <a href="https://github.com/kserithaer-cyber/chempilot-site/releases" target="_blank" rel="noopener" style="text-decoration:underline;" data-i18n="allReleases">All Releases</a>
             </div>
@@ -692,7 +721,7 @@
     <div class="container footer-inner">
       <div>© 2026 <strong>ChemPilot</strong> — Industrial Chemical Formulation &amp; Accounting ERP.</div>
       <div class="footer-links">
-        <a href="https://github.com/kserithaer-cyber/chempilot-site/releases/latest/download/ChemPilot-latest.apk" data-i18n="navDownload">Download APK</a>
+        <a href="https://chempilot-download.kserithaer.workers.dev" data-i18n="navDownload">Download APK</a>
         <a href="https://github.com/kserithaer-cyber/chempilot-site/releases" target="_blank" rel="noopener" data-i18n="allReleases">All Releases</a>
         <a href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
       </div>
@@ -720,7 +749,8 @@
         navPrivacy: "Privacy Policy",
         navDownload: "Download APK",
         allReleases: "All Releases",
-        heroBadge: "Official Release v10.0 • Signed Android APK",
+        mirrorDownload: "Mirror Download (GitHub)",
+        heroBadge: "Official Release v10.1.1 • Signed Android APK",
         heroTitle: "Complete AI Formulation, Warehouse & Dual-Currency ERP for Chemical Manufacturing",
         heroSubtitle: "Built for detergent, paint, coating, perfume, cosmetic, and industrial chemical factories. Manage batch recipes, waste tracking, raw materials, wholesale/retail invoicing, AI invoice scanning, and encrypted Google Drive backups — 100% offline-first.",
         ctaPrimary: "⬇ Download Latest APK (Direct)",
@@ -737,6 +767,12 @@
         f1b2: "Customizable finishing additives (fragrances, dyes, active enhancers) & sub-variants.",
         f1b3: "Production waste & shrinkage tracking for accurate true unit cost.",
         f1b4: "Instant raw-material deduction from stock upon batch execution.",
+        f9Title: "Four Flexible Operational Modes",
+        f9Desc: "Adapts effortlessly to any scale — from full industrial plants to lean formulation workshops.",
+        f9b1: "Hybrid Mode: Complete manufacturing, raw material stock, packaging, and finished goods control.",
+        f9b2: "Bulk / Weight-Only Sales Mode: Direct batch production and wholesale/retail distribution by net weight.",
+        f9b3: "Packaged Unit Sales Mode: Manage filled containers, packaging items, and unit pricing tiers.",
+        f9b4: "Simple Workshop Mode: Calculate batch costs, material prices, and profit margins without inventory tracking overhead.",
         f2Title: "Multi-Category Warehouse & Stock Control",
         f2Desc: "Unified inventory tracking across raw chemicals, packaging containers, and finished goods.",
         f2b1: "Supports both packaged unit sales and bulk / weight-only sales.",
@@ -778,7 +814,7 @@
         f8b1: "Exact Android system alarms surviving device reboots for batch curing & aging.",
         f8b2: "Scheduled reminders for customer debt follow-ups and raw material restocking.",
         f8b3: "Full interface in 12 languages with automatic RTL/LTR layout switching.",
-        f8b4: "Strict <bdi dir=\"ltr\"> isolation for error-free numbers, codes, and currencies.",
+        f8b4: "Strict bidirectional isolation for error-free numbers, units, codes, and currencies.",
         indTitle: "Engineered Across Chemical & Formulation Sectors",
         indSub: "Flexible terminology and multi-variant structure adapt naturally to your production line.",
         ind1Title: "🧼 Detergents & Cleaners",
@@ -801,7 +837,8 @@
         navPrivacy: "سياسة الخصوصية",
         navDownload: "تحميل التطبيق APK",
         allReleases: "جميع الإصدارات",
-        heroBadge: "الإصدار الرسمي v10.0 • حزمة أندرويد موقّعة ومؤمّنة",
+        mirrorDownload: "رابط تحميل بديل (GitHub)",
+        heroBadge: "الإصدار الرسمي v10.1.1 • حزمة أندرويد موقّعة ومؤمّنة",
         heroTitle: "نظام متكامل بالذكاء الاصطناعي لإدارة التركيبات والمستودعات والمحاسبة مزدوجة العملة في المصانع الكيميائية",
         heroSubtitle: "مصمم خصيصاً لورش ومصانع المنظفات، الدهانات والطلاء، العطور، مستحضرات التجميل، والكيماويات الصناعية. أدر الطبخات الإنتاجية، تتبع الهدر، المواد الأولية، فواتير الجملة والمفرق، مسح الفواتير بالذكاء الاصطناعي، والنسخ الاحتياطي السحابي المشفر — مع عمل كامل 100% بدون إنترنت.",
         ctaPrimary: "⬇ تحميل أحدث إصدار APK مباشرة",
@@ -818,6 +855,12 @@
         f1b2: "تخصيص الإضافات النهائية (العطور، الألوان، المحسّنات) والأصناف الفرعية والمتغيرات.",
         f1b3: "تتبع الهدر والفاقد الإنتاجي لحساب تكلفة الوحدة بدقة متناهية.",
         f1b4: "خصم فوري وتلقائي للمواد الأولية من المستودع بمجرد تنفيذ الطبخة.",
+        f9Title: "أربعة أنماط تشغيلية مرنة لكل حجم عمل",
+        f9Desc: "يتكيّف النظام تلقائياً مع طبيعة منشأتك — من المصانع المتكاملة وحتى الورش الصغيرة.",
+        f9b1: "النمط المختلط: تصنيع كامل مع إدارة مخزون المواد الأولية والتعبئة والمنتجات الجاهزة.",
+        f9b2: "نمط البيع السائب (بالوزن فقط): إنتاج الطبخات والتوزيع بالجملة والمفرق بالوزن الصافي.",
+        f9b3: "نمط البيع المعبأ بالوحدات: إدارة العبوات الجاهزة ومواد التعبئة ولوائح أسعار الوحدات.",
+        f9b4: "نمط الورشة البسيطة: حساب تكاليف الطبخات وأسعار المواد والأرباح بسهولة بدون تعقيدات الجرد المخزني.",
         f2Title: "إدارة المستودعات والمخزون متعدد الفئات",
         f2Desc: "رقابة شاملة على المواد الخام، العبوات ومواد التعبئة، والمنتجات الجاهزة.",
         f2b1: "يدعم البيع بالوحدات المعبأة والبيع بالوزن الصافي (الفرط) معاً.",
@@ -859,7 +902,7 @@
         f8b1: "منبهات نظام أندرويد دقيقة تعمل في الخلفية وتستمر بعد إعادة تشغيل الهاتف لمواعيد التعتيق والطبخات.",
         f8b2: "تذكيرات مجدولة لمتابعة ديون الزبائن وإعادة طلب المواد الأولية.",
         f8b3: "واجهة كاملة بـ 12 لغة عالمية مع تبديل تلقائي لاتجاه العرض (RTL / LTR).",
-        f8b4: "عزل صارم للأرقام والرموز والعملات عبر وسم bdi لمنع انعكاسها.",
+        f8b4: "عزل اتجاهي صارم للأرقام والوحدات والرموز والعملات لمنع انعكاسها.",
         indTitle: "مصمم ليخدم مختلف قطاعات الصناعات الكيميائية والتركيبات",
         indSub: "مصطلحات مرنة وبنية متعددة المتغيرات تتكيّف تلقائياً مع طبيعة خط إنتاجك.",
         ind1Title: "🧼 المنظفات ومواد التنظيف",
@@ -882,7 +925,8 @@
         navPrivacy: "Gizlilik Politikası",
         navDownload: "APK İndir",
         allReleases: "Tüm Sürümler",
-        heroBadge: "Resmi Sürüm v10.0 • İmzalı Android APK",
+        mirrorDownload: "Alternatif İndirme (GitHub)",
+        heroBadge: "Resmi Sürüm v10.1.1 • İmzalı Android APK",
         heroTitle: "Kimyasal Üretim İçin Yapay Zeka Destekli Formülasyon, Depo ve Çift Dövizli ERP",
         heroSubtitle: "Deterjan, boya, kaplama, parfüm, kozmetik ve endüstriyel kimya fabrikaları için geliştirildi. Parti reçetelerini, fire takibini, hammaddeleri, toptan/perakende faturalandırmayı, yapay zeka fatura taramayı ve şifreli Google Drive yedeklerini %100 çevrimdışı yönetin.",
         ctaPrimary: "⬇ Son APK'yı Doğrudan İndir",
@@ -899,6 +943,12 @@
         f1b2: "Özelleştirilebilir son katkılar (esanslar, boyalar, artırıcılar) ve alt varyantlar.",
         f1b3: "Gerçek birim maliyet için üretim firesi ve kayıp takibi.",
         f1b4: "Parti üretildiğinde hammaddelerin stoktan anında düşülmesi.",
+        f9Title: "Dört Esnek Çalışma Modu",
+        f9Desc: "Büyük fabrikalardan küçük üretim atölyelerine kadar her ölçeğe kolayca uyum sağlar.",
+        f9b1: "Karma Mod: Tam üretim, hammadde stoğu, ambalaj ve mamul yönetimi.",
+        f9b2: "Dökme / Yalnızca Ağırlık Satış Modu: Net ağırlık bazında doğrudan parti üretimi ve dağıtım.",
+        f9b3: "Paketli Birim Satış Modu: Dolu ambalajlar, paketleme malzemeleri ve birim fiyat listeleri.",
+        f9b4: "Basit Atölye Modu: Stok takibi karmaşası olmadan parti maliyetlerini, malzeme fiyatlarını ve kâr marjlarını hesaplayın.",
         f2Title: "Çok Kategorili Depo ve Stok Kontrolü",
         f2Desc: "Hammaddeler, ambalajlar ve mamuller genelinde birleşik envanter takibi.",
         f2b1: "Hem paketli birim satışlarını hem de dökme / ağırlık bazlı satışları destekler.",
@@ -940,7 +990,7 @@
         f8b1: "Parti dinlendirme ve olgunlaştırma için cihaz yeniden başlatıldığında bile çalışan Android alarmları.",
         f8b2: "Müşteri borç takibi ve hammadde siparişi için zamanlanmış hatırlatıcılar.",
         f8b3: "Otomatik RTL/LTR düzen geçişi ile 12 dilde tam arayüz.",
-        f8b4: "Hatasız sayılar, kodlar ve para birimleri için sıkı bdi izolasyonu.",
+        f8b4: "Hatasız sayılar, birimler, kodlar ve para birimleri için sıkı çift yönlü izolasyon.",
         indTitle: "Kimya ve Formülasyon Sektörleri İçin Tasarlandı",
         indSub: "Esnek terminoloji ve çoklu varyant yapısı üretim hattınıza doğal olarak uyum sağlar.",
         ind1Title: "🧼 Deterjan ve Temizlik Ürünleri",
@@ -963,7 +1013,8 @@
         navPrivacy: "Confidentialité",
         navDownload: "Télécharger APK",
         allReleases: "Toutes les versions",
-        heroBadge: "Version Officielle v10.0 • APK Android Signé",
+        mirrorDownload: "Téléchargement Miroir (GitHub)",
+        heroBadge: "Version Officielle v10.1.1 • APK Android Signé",
         heroTitle: "ERP IA de Formulation, Stock et Comptabilité Bi-Devise pour l'Industrie Chimique",
         heroSubtitle: "Conçu pour les usines de détergents, peintures, revêtements, parfums, cosmétiques et produits chimiques. Gérez vos formules, pertes de production, matières premières, facturation gros/détail, scan IA de factures et sauvegardes Google Drive — 100 % hors ligne.",
         ctaPrimary: "⬇ Télécharger le dernier APK (Direct)",
@@ -980,6 +1031,12 @@
         f1b2: "Additifs de finition personnalisables (parfums, colorants, agents actifs) et sous-variantes.",
         f1b3: "Suivi des déchets et pertes de production pour un coût unitaire réel.",
         f1b4: "Déduction immédiate des matières premières du stock dès la fabrication du lot.",
+        f9Title: "Quatre Modes Opérationnels Flexibles",
+        f9Desc: "S'adapte à toute taille d'activité — de l'usine complète au petit atelier de formulation.",
+        f9b1: "Mode Hybride : Fabrication complète, stock de matières premières, emballages et produits finis.",
+        f9b2: "Mode Vente en Vrac / au Poids : Production de lots et distribution gros/détail au poids net.",
+        f9b3: "Mode Vente Conditionnée à l'Unité : Gestion des contenants remplis, emballages et tarifs unitaires.",
+        f9b4: "Mode Atelier Simple : Calculez coûts de lots, prix des matières et marges sans gestion de stock complexe.",
         f2Title: "Entrepôt Multi-Catégories & Gestion des Stocks",
         f2Desc: "Suivi unifié des matières premières, emballages et produits finis.",
         f2b1: "Prend en charge la vente à l'unité conditionnée et la vente en vrac au poids.",
@@ -1021,7 +1078,7 @@
         f8b1: "Alarmes système Android persistantes après redémarrage pour la maturation des lots.",
         f8b2: "Rappels programmés pour le suivi des créances clients et réapprovisionnements.",
         f8b3: "Interface complète en 12 langues avec bascule automatique RTL/LTR.",
-        f8b4: "Isolation stricte <bdi> des chiffres, codes et devises.",
+        f8b4: "Isolation bidirectionnelle stricte des chiffres, unités, codes et devises.",
         indTitle: "Adapté à Tous les Secteurs Chimiques",
         indSub: "Une terminologie flexible et une structure multi-variantes adaptées à votre production.",
         ind1Title: "🧼 Détergents & Nettoyants",
@@ -1044,7 +1101,8 @@
         navPrivacy: "Datenschutz",
         navDownload: "APK Herunterladen",
         allReleases: "Alle Versionen",
-        heroBadge: "Offizielle Version v10.0 • Signierte Android-APK",
+        mirrorDownload: "Alternativer Download (GitHub)",
+        heroBadge: "Offizielle Version v10.1.1 • Signierte Android-APK",
         heroTitle: "KI-gestütztes Rezeptur-, Lager- und Doppelwährungs-ERP für die Chemieproduktion",
         heroSubtitle: "Entwickelt für Waschmittel-, Farben-, Lack-, Parfüm-, Kosmetik- und Chemiewerke. Verwalten Sie Chargenrezepturen, Produktionsverluste, Rohstoffe, Groß-/Einzelhandelsrechnungen, KI-Rechnungsscan und verschlüsselte Google Drive-Backups — 100 % offline-fähig.",
         ctaPrimary: "⬇ Neueste APK Direkt Herunterladen",
@@ -1061,6 +1119,12 @@
         f1b2: "Anpassbare Endadditive (Duftstoffe, Farbstoffe, Wirkverstärker) & Untervarianten.",
         f1b3: "Erfassung von Produktionsverlusten und Schwund für exakte Stückkosten.",
         f1b4: "Sofortiger Rohstoffabzug vom Lagerbestand bei Chargenausführung.",
+        f9Title: "Vier Flexible Betriebsmodi",
+        f9Desc: "Passt sich jeder Betriebsgröße an — vom Industriebetrieb bis zur kleinen Rezepturwerkstatt.",
+        f9b1: "Hybrid-Modus: Komplette Fertigung, Rohstofflager, Verpackung und Fertigwarenverwaltung.",
+        f9b2: "Lose / Gewichtsverkaufs-Modus: Direkte Chargenproduktion und Vertrieb nach Nettogewicht.",
+        f9b3: "Stückgut-Verkaufsmodus: Verwaltung abgefüllter Gebinde, Verpackungen und Stückpreislisten.",
+        f9b4: "Einfacher Werkstatt-Modus: Chargenkosten, Materialpreise und Gewinnmargen ohne Lagerverwaltungsaufwand berechnen.",
         f2Title: "Mehrkategorien-Lager & Bestandskontrolle",
         f2Desc: "Einheitliche Bestandsführung für Rohchemikalien, Verpackungen und Fertigwaren.",
         f2b1: "Unterstützt sowohl verpackte Stückverkäufe als auch lose Gewichtsverkäufe.",
@@ -1102,7 +1166,7 @@
         f8b1: "Exakte Android-Systemalarme (überstehen Neustarts) für Reife- und Aushärtezeiten.",
         f8b2: "Geplante Erinnerungen für Kundenforderungen und Rohstoffnachbestellungen.",
         f8b3: "Vollständige Oberfläche in 12 Sprachen mit automatischem RTL/LTR-Layoutwechsel.",
-        f8b4: "Strikte <bdi>-Isolierung für fehlerfreie Zahlen, Codes und Währungen.",
+        f8b4: "Strikte bidirektionale Isolierung für fehlerfreie Zahlen, Einheiten, Codes und Währungen.",
         indTitle: "Entwickelt für Alle Chemie- und Formulierungsbranchen",
         indSub: "Flexible Begriffe und Mehrvariantenstruktur passen sich Ihrer Produktionslinie an.",
         ind1Title: "🧼 Wasch- & Reinigungsmittel",
@@ -1125,7 +1189,8 @@
         navPrivacy: "Política de Privacidad",
         navDownload: "Descargar APK",
         allReleases: "Todas las versiones",
-        heroBadge: "Versión Oficial v10.0 • APK Android Firmado",
+        mirrorDownload: "Descarga Alternativa (GitHub)",
+        heroBadge: "Versión Oficial v10.1.1 • APK Android Firmado",
         heroTitle: "ERP con IA de Formulación, Inventario y Contabilidad Bimoneda para la Industria Química",
         heroSubtitle: "Diseñado para fábricas de detergentes, pinturas, recubrimientos, perfumes, cosméticos y productos químicos. Gestione fórmulas por lote, mermas, materias primas, facturación mayorista/minorista, escaneo de facturas con IA y copias en Google Drive — 100 % sin conexión.",
         ctaPrimary: "⬇ Descargar Último APK (Directo)",
@@ -1142,6 +1207,12 @@
         f1b2: "Aditivos finales personalizables (fragancias, colorantes, potenciadores) y subvariantes.",
         f1b3: "Control de desperdicios y mermas de producción para un costo unitario real.",
         f1b4: "Descuento inmediato de materias primas del inventario al ejecutar el lote.",
+        f9Title: "Cuatro Modos Operativos Flexibles",
+        f9Desc: "Se adapta a cualquier escala — desde plantas industriales hasta talleres pequeños.",
+        f9b1: "Modo Híbrido: Fabricación completa, stock de materias primas, envases y producto terminado.",
+        f9b2: "Modo Venta a Granel / Solo Peso: Producción de lotes y distribución por peso neto.",
+        f9b3: "Modo Venta Envasada por Unidad: Gestión de envases llenos, empaques y tarifas unitarias.",
+        f9b4: "Modo Taller Simple: Calcule costos de lotes, precios de insumos y márgenes sin complejidad de inventario.",
         f2Title: "Almacén Multicategoría y Control de Stock",
         f2Desc: "Inventario unificado de materias primas, envases y productos terminados.",
         f2b1: "Soporta ventas por unidad envasada y ventas a granel por peso.",
@@ -1183,7 +1254,7 @@
         f8b1: "Alarmas exactas de Android (persisten tras reinicios) para maduración de lotes.",
         f8b2: "Recordatorios programados para cobro a clientes y reposición de insumos.",
         f8b3: "Interfaz completa en 12 idiomas con cambio automático RTL/LTR.",
-        f8b4: "Aislamiento estricto <bdi> para números, códigos y monedas sin errores.",
+        f8b4: "Aislamiento bidireccional estricto para números, unidades, códigos y monedas sin errores.",
         indTitle: "Diseñado para Todos los Sectores Químicos",
         indSub: "Terminología flexible y estructura multivariante adaptadas a su línea de producción.",
         ind1Title: "🧼 Detergentes y Limpiadores",
@@ -1206,7 +1277,8 @@
         navPrivacy: "Конфиденциальность",
         navDownload: "Скачать APK",
         allReleases: "Все релизы",
-        heroBadge: "Официальный релиз v10.0 • Подписанный Android APK",
+        mirrorDownload: "Зеркало загрузки (GitHub)",
+        heroBadge: "Официальный релиз v10.1.1 • Подписанный Android APK",
         heroTitle: "ИИ-система рецептур, склада и двухвалютного учета для химического производства",
         heroSubtitle: "Создано для заводов и цехов моющих средств, красок, покрытий, парфюмерии, косметики и промышленной химии. Управляйте рецептурами партий, учетом потерь, сырьем, оптовыми и розничными накладными, ИИ-сканированием счетов и шифрованным резервным копированием в Google Drive — 100% автономно.",
         ctaPrimary: "⬇ Скачать последний APK (Прямо)",
@@ -1223,6 +1295,12 @@
         f1b2: "Настраиваемые финишные добавки (отдушки, красители, усилители) и подварианты.",
         f1b3: "Учет производственных потерь и усушки для точной себестоимости единицы.",
         f1b4: "Мгновенное списание сырья со склада при проведении партии.",
+        f9Title: "Четыре гибких режима работы",
+        f9Desc: "Подстраивается под любой масштаб — от крупного завода до небольшой мастерской.",
+        f9b1: "Гибридный режим: Полное производство, учет сырья, тары и готовой продукции.",
+        f9b2: "Режим продажи на развес: Прямой выпуск партий и реализация по чистому весу.",
+        f9b3: "Режим фасованных единиц: Учет наполненной тары, упаковки и штучных прайс-листов.",
+        f9b4: "Режим простой мастерской: Расчет себестоимости замесов, цен сырья и прибыли без сложного складского учета.",
         f2Title: "Многокатегорийный склад и контроль остатков",
         f2Desc: "Единый учет сырья, тары/упаковки и готовой продукции.",
         f2b1: "Поддержка продажи как фасованными единицами, так и на развес.",
@@ -1264,7 +1342,7 @@
         f8b1: "Точные системные сигналы Android (работают после перезагрузки) для созревания партий.",
         f8b2: "Напоминания о возврате долгов клиентов и закупке сырья.",
         f8b3: "Полный интерфейс на 12 языках с автопереключением RTL/LTR.",
-        f8b4: "Строгая изоляция <bdi> для безошибочного отображения цифр, кодов и валют.",
+        f8b4: "Строгая двунаправленная изоляция для безошибочного отображения цифр, единиц, кодов и валют.",
         indTitle: "Подходит для всех отраслей химического производства",
         indSub: "Гибкая терминология и система вариантов легко адаптируются под вашу линию.",
         ind1Title: "🧼 Моющие и чистящие средства",
@@ -1287,7 +1365,8 @@
         navPrivacy: "حریم خصوصی",
         navDownload: "دانلود APK",
         allReleases: "همه نسخه‌ها",
-        heroBadge: "نسخه رسمی v10.0 • فایل APK امضاشده اندروید",
+        mirrorDownload: "لینک دانلود جایگزین (GitHub)",
+        heroBadge: "نسخه رسمی v10.1.1 • فایل APK امضاشده اندروید",
         heroTitle: "سیستم جامع هوش مصنوعی فرمولاسیون، انبارداری و حسابداری دوارزی برای صنایع شیمیایی",
         heroSubtitle: "طراحی‌شده برای کارگاه‌ها و کارخانه‌های شوینده، رنگ و رزین، عطر، آرایشی و بهداشتی و مواد شیمیایی صنعتی. مدیریت بچ‌های تولید، کنترل ضایعات، مواد اولیه، فاکتور عمده و خرده، اسکن فاکتور با هوش مصنوعی و پشتیبان‌گیری رمزنگاری‌شده Google Drive — ۱۰۰٪ آفلاین.",
         ctaPrimary: "⬇ دانلود مستقیم آخرین نسخه APK",
@@ -1304,6 +1383,12 @@
         f1b2: "افزودنی‌های نهایی قابل تنظیم (اسانس، رنگ، بهبوددهنده‌ها) و زیرگونه‌ها.",
         f1b3: "ثبت ضایعات و افت تولید برای محاسبه دقیق قیمت تمام‌شده واقعی.",
         f1b4: "کسر آنی و خودکار مواد اولیه از انبار پس از ثبت تولید.",
+        f9Title: "چهار حالت عملیاتی منعطف برای هر مقیاس کاری",
+        f9Desc: "سازگار با هر اندازه کسب‌وکار — از کارخانه‌های بزرگ تا کارگاه‌های کوچک فرمولاسیون.",
+        f9b1: "حالت ترکیبی: تولید کامل همراه با مدیریت انبار مواد اولیه، بسته‌بندی و محصول نهایی.",
+        f9b2: "حالت فروش فله‌ای (فقط وزنی): تولید بچ و توزیع عمده و خرده بر اساس وزن خالص.",
+        f9b3: "حالت فروش بسته‌بندی و عددی: مدیریت ظروف پرشده، ملزومات بسته‌بندی و لیست قیمت واحدی.",
+        f9b4: "حالت کارگاه ساده: محاسبه بهای تمام‌شده بچ‌ها، قیمت مواد و حاشیه سود بدون پیچیدگی انبارگردانی.",
         f2Title: "انبارداری چنددسته‌ای و کنترل موجودی",
         f2Desc: "مدیریت یکپارچه مواد اولیه، ظروف بسته‌بندی و محصولات نهایی.",
         f2b1: "پشتیبانی هم‌زمان از فروش بسته‌بندی و فروش فله‌ای (وزنی).",
@@ -1345,7 +1430,7 @@
         f8b1: "آلارم‌های دقیق اندروید (پایدار پس از راه‌اندازی مجدد گوشی) برای زمان عمل‌آوری و جاافتادن محصولات.",
         f8b2: "یادآورهای زمان‌بندی‌شده برای پیگیری مطالبات مشتریان و سفارش مواد اولیه.",
         f8b3: "رابط کامل به ۱۲ زبان دنیا با تغییر خودکار چیدمان راست‌به‌چپ و چپ‌به‌راست.",
-        f8b4: "جداسازی دقیق اعداد و کدها برای جلوگیری از به‌هم‌ریختگی نمایش.",
+        f8b4: "جداسازی دقیق جهت اعداد، واحدها، کدها و ارزها برای جلوگیری از به‌هم‌ریختگی نمایش.",
         indTitle: "مناسب برای تمامی شاخه‌های صنایع شیمیایی",
         indSub: "اصطلاحات انعطاف‌پذیر و ساختار چندمتغیره متناسب با خط تولید شما.",
         ind1Title: "🧼 شوینده‌ها و پاک‌کننده‌ها",
@@ -1368,7 +1453,8 @@
         navPrivacy: "رازداری کی پالیسی",
         navDownload: "APK ڈاؤن لوڈ کریں",
         allReleases: "تمام ورژنز",
-        heroBadge: "سرکاری ورژن v10.0 • دستخط شدہ Android APK",
+        mirrorDownload: "متبادل ڈاؤن لوڈ لنک (GitHub)",
+        heroBadge: "سرکاری ورژن v10.1.1 • دستخط شدہ Android APK",
         heroTitle: "کیمیکل مینوفیکچرنگ کے لیے AI فارمولیشن، گودام اور دوہری کرنسی ERP سسٹم",
         heroSubtitle: "ڈٹرجنٹ، پینٹ، کوٹنگز، پرفیوم، کاسمیٹکس اور صنعتی کیمیکل فیکٹریوں کے لیے تیار کردہ۔ بیچ فارمولے، ضیاع کا حساب، خام مال، تھوک و پرچون بلنگ، AI انوائس اسکیننگ اور خفیہ Google Drive بیک اپ — 100% آف لائن۔",
         ctaPrimary: "⬇ تازہ ترین APK براہِ راست ڈاؤن لوڈ کریں",
@@ -1385,6 +1471,12 @@
         f1b2: "حسبِ منشاء حتمی اضافی اجزاء (خوشبو، رنگ، انہانسرز) اور ذیلی اقسام۔",
         f1b3: "حقیقی فی یونٹ لاگت جاننے کے لیے پیداواری ضیاع کا ریکارڈ۔",
         f1b4: "بیچ مکمل ہوتے ہی گودام سے خام مال کی فوری کٹوتی۔",
+        f9Title: "چار لچکدار آپریشنل موڈز",
+        f9Desc: "ہر حجم کے کاروبار کے مطابق ڈھلنے والا نظام — بڑی فیکٹریوں سے لے کر چھوٹی ورکشاپس تک۔",
+        f9b1: "مخلوط موڈ: مکمل پیداوار، خام مال کا گودام، پیکنگ اور تیار مال کا کنٹرول۔",
+        f9b2: "کھلا / صرف وزن فروخت موڈ: خالص وزن کے حساب سے براہِ راست بیچ تیاری اور تقسیم۔",
+        f9b3: "پیک شدہ یونٹ فروخت موڈ: تیار ڈبوں، پیکنگ میٹریل اور یونٹ ریٹ لسٹ کا انتظام۔",
+        f9b4: "سادہ ورکشاپ موڈ: اسٹاک کی پیچیدگی کے بغیر بیچ لاگت، خام مال کی قیمتیں اور منافع کا حساب لگائیں۔",
         f2Title: "ملٹی کیٹیگری گودام اور اسٹاک کنٹرول",
         f2Desc: "خام کیمیکلز، پیکنگ میٹریل اور تیار مال کا مربوط ریکارڈ۔",
         f2b1: "پیک شدہ یونٹس اور کھلے وزن (بلک) دونوں طرح کی فروخت کی سہولت۔",
@@ -1426,7 +1518,7 @@
         f8b1: "فون ری اسٹارٹ ہونے کے بعد بھی کام کرنے والے اینڈرائیڈ الارمز۔",
         f8b2: "گاہکوں سے وصولی اور خام مال منگوانے کی یاد دہانیاں۔",
         f8b3: "خودکار RTL/LTR لے آؤٹ کے ساتھ 12 عالمی زبانوں میں مکمل انٹرفیس۔",
-        f8b4: "اعداد اور کرنسیوں کے درست دکھاوے کے لیے سخت BiDi آئسولیشن۔",
+        f8b4: "اعداد، اکائیوں، کوڈز اور کرنسیوں کے درست دکھاوے کے لیے سخت دو طرفہ تحفظ۔",
         indTitle: "تمام کیمیکل اور فارمولیشن شعبوں کے لیے موزوں",
         indSub: "لچکدار اصطلاحات اور ملٹی ویرینٹ ڈھانچہ آپ کی پروڈکشن لائن کے مطابق ڈھل جاتا ہے۔",
         ind1Title: "🧼 ڈٹرجنٹ اور کلینرز",
@@ -1449,7 +1541,8 @@
         navPrivacy: "गोपनीयता नीति",
         navDownload: "APK डाउनलोड करें",
         allReleases: "सभी रिलीज़",
-        heroBadge: "आधिकारिक रिलीज़ v10.0 • हस्ताक्षरित Android APK",
+        mirrorDownload: "वैकल्पिक डाउनलोड (GitHub)",
+        heroBadge: "आधिकारिक रिलीज़ v10.1.1 • हस्ताक्षरित Android APK",
         heroTitle: "रासायनिक निर्माण के लिए AI फॉर्मूलेशन, वेयरहाउस और डबल-करेंसी ERP",
         heroSubtitle: "डिटर्जेंट, पेंट, कोटिंग्स, परफ्यूम, कॉस्मेटिक्स और औद्योगिक रसायन कारखानों के लिए निर्मित। बैच रेसिपी, अपशिष्ट ट्रैकिंग, कच्चा माल, थोक/खुदरा बिलिंग, AI इनवॉइस स्कैनिंग और एन्क्रिप्टेड Google Drive बैकअप — 100% ऑफ़लाइन।",
         ctaPrimary: "⬇ नवीनतम APK सीधे डाउनलोड करें",
@@ -1462,290 +1555,4 @@
         featSectionSub: "गोदाम में कच्चे माल के ड्रम से लेकर ग्राहक विवरण और वार्षिक वित्तीय संग्रह तक।",
         f1Title: "स्मार्ट बैच फॉर्मूलेशन और उत्पादन",
         f1Desc: "डायनेमिक स्केलिंग और रीयल-टाइम लागत गणना के साथ सटीक रासायनिक बैच प्रबंधन।",
-        f1b1: "किसी भी लक्षित वजन या मात्रा (kg, g, L, mL) के लिए स्वचालित बैच स्केलिंग।",
-        f1b2: "अनुकूलन योग्य फिनिशिंग एडिटिव्स (सुगंध, रंग, एन्हांसर) और उप-प्रकार।",
-        f1b3: "सटीक इकाई लागत के लिए उत्पादन अपशिष्ट और कमी ट्रैकिंग।",
-        f1b4: "बैच निष्पादन पर स्टॉक से कच्चे माल की तत्काल कटौती।",
-        f2Title: "मल्टी-कैटेगरी वेयरहाउस और स्टॉक नियंत्रण",
-        f2Desc: "कच्चे रसायनों, पैकेजिंग और तैयार माल की एकीकृत इन्वेंट्री ट्रैकिंग।",
-        f2b1: "पैकेज्ड यूनिट बिक्री और थोक/वजन-आधारित बिक्री दोनों का समर्थन।",
-        f2b2: "महत्वपूर्ण कच्चा माल समाप्त होने से पहले स्वचालित कम-स्टॉक अलर्ट।",
-        f2b3: "BiDi-आइसोलेटेड संख्यात्मक समीकरणों के साथ पूर्ण स्टॉक मूवमेंट लेजर।",
-        f2b4: "प्राथमिक और द्वितीयक मुद्राओं में कुल स्टॉक का तत्काल मूल्यांकन।",
-        f3Title: "डबल-करेंसी अकाउंटिंग और बिक्री",
-        f3Desc: "अस्थिर विनिमय दर बाजारों के लिए निर्मित मल्टी-करेंसी वित्तीय इंजन।",
-        f3b1: "तत्काल विनिमय-दर पुनर्गणना के साथ दोहरी USD और स्थानीय मुद्रा मूल्य निर्धारण।",
-        f3b2: "स्वचालित मूल्य-सूची चयन के साथ थोक और खुदरा ग्राहक स्तर।",
-        f3b3: "क्रमिक चालान (INV-0001), आपूर्तिकर्ता बिल, आंशिक भुगतान और ऋण बहीखाता।",
-        f3b4: "कैशबॉक्स, परिचालन व्यय और शुद्ध लाभ विश्लेषण।",
-        f4Title: "Gemini Vision AI इनवॉइस स्कैनर",
-        f4Desc: "अपने कैमरे से कागजी आपूर्तिकर्ता चालान स्कैन करके मैन्युअल डेटा प्रविष्टि समाप्त करें।",
-        f4b1: "आइटम के नाम, मात्रा, वजन और इकाई मूल्य स्वचालित रूप से निकालता है।",
-        f4b2: "खरीद स्क्रीन के अंदर सीधा कैमरा कैप्चर या गैलरी इमेज आयात।",
-        f4b3: "आपूर्तिकर्ता खातों और स्टॉक में पोस्ट करने से पहले इंटरैक्टिव समीक्षा।",
-        f4b4: "तेज़ हैंड्स-फ़्री वर्कशॉप इनपुट के लिए वॉयस माइक्रोफ़ोन समर्थन।",
-        f5Title: "दस्तावेज़ वॉल्ट, PDF और WhatsApp",
-        f5Desc: "पेपरलेस दस्तावेज़ संग्रह और एक-टैप ग्राहक संचार।",
-        f5b1: "Google Drive से सिंक किए गए स्कैन किए गए रसीदों और लैब शीट्स के लिए वॉल्ट।",
-        f5b2: "फ़ॉर्मेट किए गए चालान और ग्राहक विवरणों की एक-टैप WhatsApp शेयरिंग।",
-        f5b3: "नेटिव Android प्रिंट मैनेजर और स्वच्छ PDF निर्माण/शेयरिंग।",
-        f5b4: "मुद्रित दस्तावेज़ों पर अनुकूलन योग्य कंपनी ब्रांडिंग और लोगो हेडर।",
-        f6Title: "ऑफ़लाइन-फ़र्स्ट और निजी Google Drive सिंक",
-        f6Desc: "इंटरनेट बंद होने पर भी आपकी फ़ैक्टरी कभी नहीं रुकती — और आपका डेटा 100% आपका रहता है।",
-        f6b1: "बाहरी क्लाउड सर्वर पर शून्य निर्भरता; पूरी तरह से ऑफ़लाइन काम करता है।",
-        f6b2: "प्रतिबंधित drive.appdata स्कोप का उपयोग करता है (व्यक्तिगत फ़ाइलों तक कोई पहुंच नहीं)।",
-        f6b3: "निरंतर लाइव सिंक और 7-दिन का स्वचालित रोटेटिंग दैनिक बैकअप।",
-        f6b4: "फ़ोन बदलते समय एक-टैप चयनात्मक या पूर्ण क्लाउड पुनर्स्थापना।",
-        f7Title: "बायोमेट्रिक फ़िंगरप्रिंट और वित्तीय संग्रह",
-        f7Desc: "एंटरप्राइज़-स्तरीय वित्तीय सुरक्षा और वार्षिक लेखा अवधि समापन।",
-        f7b1: "संवेदनशील कार्यों और डेटा पुनर्प्राप्ति के लिए हार्डवेयर फ़िंगरप्रिंट प्रमाणीकरण।",
-        f7b2: "ऐतिहासिक वर्ष व्यूअर के साथ रीड-ओनली वित्तीय वर्ष संग्रह।",
-        f7b3: "प्रत्येक नए वित्तीय वर्ष के लिए स्वच्छ चालान अनुक्रम रीसेट।",
-        f7b4: "सुरक्षित पुनर्स्थापना सत्यापन और चयनात्मक संग्रह पूर्वावलोकन।",
-        f8Title: "नेटिव अलार्म और 12-भाषा BiDi इंजन",
-        f8Desc: "अंतर्राष्ट्रीय टीमों के लिए सटीक शेड्यूलिंग और स्थानीयकृत उपयोगिता।",
-        f8b1: "बैच क्योरिंग और एजिंग के लिए रीबूट के बाद भी काम करने वाले सटीक Android अलार्म।",
-        f8b2: "ग्राहक ऋण अनुवर्ती और कच्चे माल की पुनःपूर्ति के लिए निर्धारित अनुस्मारक।",
-        f8b3: "स्वचालित RTL/LTR लेआउट स्विचिंग के साथ 12 भाषाओं में पूर्ण इंटरफ़ेस।",
-        f8b4: "त्रुटि-मुक्त संख्याओं, कोड और मुद्राओं के लिए सख्त bdi अलगाव।",
-        indTitle: "सभी रासायनिक और फॉर्मूलेशन क्षेत्रों के लिए निर्मित",
-        indSub: "लचीली शब्दावली और मल्टी-वेरिएंट संरचना आपकी उत्पादन लाइन के अनुकूल होती है।",
-        ind1Title: "🧼 डिटर्जेंट और क्लीनर",
-        ind1Desc: "लिक्विड डिश सोप, लॉन्ड्री डिटर्जेंट, फ़्लोर क्लीनर, कीटाणुनाशक और थोक ड्रम वितरण।",
-        ind2Title: "🎨 पेंट, रेज़िन और कोटिंग्स",
-        ind2Desc: "बेस फॉर्मूलेशन, पिगमेंट एडिटिव्स, विस्कोसिटी मॉडिफ़ायर और बैच उपज ट्रैकिंग।",
-        ind3Title: "🧴 कॉस्मेटिक्स और पर्सनल केयर",
-        ind3Desc: "शैम्पू, कंडीशनर, लोशन, सुगंध वेरिएंट और प्रिजर्वेटिव खुराक की सटीकता।",
-        ind4Title: "⚗️ परफ्यूम और औद्योगिक रसायन",
-        ind4Desc: "एसेंशियल ऑयल ब्लेंडिंग, एजिंग अलार्म, एडहेसिव्स और कस्टम केमिकल कंपाउंडिंग।",
-        specTitle: "तकनीकी विनिर्देश और सुरक्षित अपडेट",
-        spec1: "प्लेटफ़ॉर्म: Android 7.0+ (API 24 से Android 15)",
-        spec2: "पैकेज आकार: ~6.1 MB (हल्का, तेज़ और बैटरी अनुकूल)",
-        spec3: "हस्ताक्षर और अखंडता: स्थायी क्रिप्टोग्राफ़िक कीस्टोर — डेटा खोए बिना सीधे पिछले संस्करणों पर अपडेट इंस्टॉल करें।",
-        spec4: "गोपनीयता गारंटी: शून्य टेलीमेट्री ट्रैकिंग; क्लाउड बैकअप केवल आपके निजी Google Drive appDataFolder में रहते हैं।",
-        dlBoxTitle: "ChemPilot उपयोग करने के लिए तैयार हैं?",
-        dlBoxSub: "हमारी स्वचालित रिलीज़ पाइपलाइन से सीधे नवीनतम हस्ताक्षरित APK डाउनलोड करें।"
-      },
-      zh: {
-        navPrivacy: "隐私政策",
-        navDownload: "下载 APK",
-        allReleases: "所有版本",
-        heroBadge: "官方正式版 v10.0 • 已签名 Android APK",
-        heroTitle: "面向化工生产的 AI 配方、仓储与双币种 ERP 管理系统",
-        heroSubtitle: "专为洗涤剂、涂料、油漆、香水、化妆品及工业化学品工厂打造。支持批次配方缩放、生产损耗追踪、原材料库存、批发/零售开票、AI 发票扫描及加密 Google Drive 备份——100% 离线优先运行。",
-        ctaPrimary: "⬇ 直接下载最新 APK",
-        ctaSecondary: "查看更新日志与 SHA-256",
-        trust1: "⚡ 车间 100% 离线优先运行",
-        trust2: "🌍 支持 12 种全球语言与双向排版引擎",
-        trust3: "🔒 指纹生物识别锁与财年只读归档",
-        trust4: "☁️ 私有 Google Drive 应用隐藏目录同步",
-        featSectionTitle: "将工厂运营的每一个细节融入同一系统",
-        featSectionSub: "从仓库原料桶入库到客户对账单及年度财务归档，全流程覆盖。",
-        f1Title: "智能批次配方与生产管理",
-        f1Desc: "精准化工批次配比，支持动态缩放与实时单位成本核算。",
-        f1b1: "按任意目标重量或体积（kg、g、L、mL）自动缩放配方。",
-        f1b2: "可自定义后添加剂（香精、色素、增效剂）及多规格子变体。",
-        f1b3: "生产损耗与缩水追踪，精准核算真实单位成本。",
-        f1b4: "执行生产批次后自动从仓库扣减对应原材料库存。",
-        f2Title: "多品类仓库与库存控制",
-        f2Desc: "统一管理化工原料、包装容器及成品库存。",
-        f2b1: "同时支持按包装件数销售与按净重散装销售。",
-        f2b2: "关键原材料低库存自动预警，防止停产断料。",
-        f2b3: "完整库存流水账，采用 BiDi 隔离确保数字与单位显示准确。",
-        f2b4: "按主币种与辅币种实时评估仓库总资产价值。",
-        f3Title: "双币种财务核算与销售管理",
-        f3Desc: "专为汇率波动市场设计的双币种财务引擎。",
-        f3b1: "美元与本地货币双标价，汇率变动时自动重算。",
-        f3b2: "批发与零售客户分级，开单自动匹配对应价格表。",
-        f3b3: "连续编号销售单（INV-0001）、采购单、分期收付款及往来账款。",
-        f3b4: "现金流、运营费用及净利润多维统计分析。",
-        f4Title: "Gemini Vision AI 发票扫描仪",
-        f4Desc: "用手机拍摄纸质供应商发票即可自动录入，告别繁琐手工输入。",
-        f4b1: "自动提取物料名称、数量、重量及单价信息。",
-        f4b2: "采购界面直接调用相机拍照或从相册导入发票图片。",
-        f4b3: "入账前支持交互式核对，一键计入供应商账款与库存。",
-        f4b4: "支持麦克风语音输入，提升车间操作效率。",
-        f5Title: "文档保险箱、PDF 打印与 WhatsApp 分享",
-        f5Desc: "无纸化单据归档与一键客户沟通。",
-        f5b1: "专用文档保险箱保存发票照片与化验单，并自动同步至 Google Drive。",
-        f5b2: "一键通过 WhatsApp 发送格式化发票与客户对账单。",
-        f5b3: "原生 Android 打印管理与高清 PDF 导出分享。",
-        f5b4: "支持在所有打印单据上自定义企业徽标与抬头。",
-        f6Title: "离线优先与私有 Google Drive 同步",
-        f6Desc: "断网不影响工厂正常生产——且所有数据 100% 归您个人所有。",
-        f6b1: "不依赖任何第三方云服务器，完全支持离线运行。",
-        f6b2: "仅申请受限的 drive.appdata 权限（应用专属隐藏文件夹，无法访问个人文件）。",
-        f6b3: "持续实时云同步外加 7 天自动轮换每日备份。",
-        f6b4: "更换手机时一键选择性或全量恢复云端数据。",
-        f7Title: "生物识别指纹锁与财年归档",
-        f7Desc: "企业级财务安全防护与规范的年度结账机制。",
-        f7b1: "敏感操作与数据恢复前需通过硬件指纹验证。",
-        f7b2: "真正的只读财年归档与历史年度账套查阅模式。",
-        f7b3: "新财年开启时自动重置干净的发票序列号。",
-        f7b4: "支持归档数据选择性预览与安全恢复校验。",
-        f8Title: "原生后台闹钟与 12 种语言 BiDi 引擎",
-        f8Desc: "精准的生产工艺计时与国际化多语言支持。",
-        f8b1: "精确 Android 系统闹钟（重启手机后依然有效），用于熟化与陈化计时。",
-        f8b2: "客户回款跟进与原料补货定时提醒。",
-        f8b3: "完整 12 种语言界面，支持 RTL/LTR 布局自动切换。",
-        f8b4: "严格的数字与货币 <bdi> 隔离，杜绝方向错乱。",
-        indTitle: "广泛适用于各类化工与配方制造领域",
-        indSub: "灵活的行业术语与多变体结构自然契合您的生产线。",
-        ind1Title: "🧼 洗涤剂与清洁用品",
-        ind1Desc: "洗洁精、洗衣液、地板清洁剂、消毒液及大桶散装分销。",
-        ind2Title: "🎨 涂料、树脂与油漆",
-        ind2Desc: "基础配方、色浆调色添加剂、粘度调节剂及批次得率核算。",
-        ind3Title: "🧴 化妆品与个人护理",
-        ind3Desc: "洗发水、护发素、乳液、香型变体及防腐剂精准配比。",
-        ind4Title: "⚗️ 香水与工业化学品",
-        ind4Desc: "精油调配、陈化熟化提醒、胶粘剂及定制化工复配。",
-        specTitle: "技术规格与安全更新保障",
-        spec1: "运行平台：Android 7.0 及以上（API 24 至 Android 15）",
-        spec2: "安装包体积：约 6.1 MB（轻量极速，省电省内存）",
-        spec3: "数字签名一致性：采用固定加密密钥库签名——可直接覆盖安装新版本，本地数据完整保留。",
-        spec4: "隐私安全承诺：零遥测追踪；云端备份仅保存在您个人 Google Drive 的 appDataFolder 中。",
-        dlBoxTitle: "准备好在您的工厂部署 ChemPilot 了吗？",
-        dlBoxSub: "直接从官方自动发布通道下载最新已签名 APK 安装包。"
-      },
-      pt: {
-        navPrivacy: "Política de Privacidade",
-        navDownload: "Baixar APK",
-        allReleases: "Todas as versões",
-        heroBadge: "Lançamento Oficial v10.0 • APK Android Assinado",
-        heroTitle: "ERP com IA de Formulação, Estoque e Contabilidade Bimoeda para Indústria Química",
-        heroSubtitle: "Desenvolvido para fábricas de detergentes, tintas, revestimentos, perfumes, cosméticos e produtos químicos industriais. Gerencie receitas por lote, perdas, matérias-primas, faturamento atacado/varejo, leitura de faturas com IA e backups criptografados no Google Drive — 100% offline.",
-        ctaPrimary: "⬇ Baixar Último APK (Direto)",
-        ctaSecondary: "Notas da Versão & SHA-256",
-        trust1: "⚡ Operação 100% Offline na Fábrica",
-        trust2: "🌍 12 Idiomas Globais + Motor BiDi",
-        trust3: "🔒 Impressão Digital e Arquivo Fiscal",
-        trust4: "☁️ Sincronização Privada no Google Drive",
-        featSectionTitle: "Cada Detalhe Operacional Integrado em um Único Sistema",
-        featSectionSub: "Dos tambores de matéria-prima no estoque aos extratos de clientes e fechamento fiscal anual.",
-        f1Title: "Formulação Inteligente e Produção por Lotes",
-        f1Desc: "Gestão química precisa com escalonamento dinâmico e cálculo de custos em tempo real.",
-        f1b1: "Escalonamento automático de receitas para qualquer peso ou volume alvo (kg, g, L, mL).",
-        f1b2: "Aditivos finais personalizáveis (fragrâncias, corantes, potencializadores) e subvariantes.",
-        f1b3: "Controle de perdas e quebras de produção para custo unitário real.",
-        f1b4: "Baixa imediata de matérias-primas do estoque ao executar o lote.",
-        f2Title: "Almoxarifado Multicategoria e Controle de Estoque",
-        f2Desc: "Rastreamento unificado de matérias-primas, embalagens e produtos acabados.",
-        f2b1: "Suporta vendas por unidade embalada e vendas a granel por peso.",
-        f2b2: "Alertas automáticos de estoque baixo antes que insumos críticos acabem.",
-        f2b3: "Livro completo de movimentações com isolamento numérico BiDi.",
-        f2b4: "Avaliação instantânea do estoque total na moeda principal e secundária.",
-        f3Title: "Contabilidade Bimoeda e Vendas",
-        f3Desc: "Motor financeiro multimoeda adaptado para mercados com câmbio variável.",
-        f3b1: "Preços duplos em USD e moeda local com recálculo instantâneo da taxa.",
-        f3b2: "Categorias de clientes Atacado e Varejo com seleção automática de tabela de preços.",
-        f3b3: "Faturas sequenciais (INV-0001), compras de fornecedores, pagamentos parciais e crediário.",
-        f3b4: "Controle de caixa, despesas operacionais e análise de lucro líquido.",
-        f4Title: "Scanner de Faturas com IA Gemini Vision",
-        f4Desc: "Elimine a digitação manual fotografando faturas de fornecedores com sua câmera.",
-        f4b1: "Extrai nomes de itens, quantidades, pesos e preços unitários automaticamente.",
-        f4b2: "Captura direta pela câmera ou importação da galeria na tela de compras.",
-        f4b3: "Revisão interativa antes de lançar no estoque e na conta do fornecedor.",
-        f4b4: "Suporte a entrada por voz via microfone para agilidade na fábrica.",
-        f5Title: "Cofre de Documentos, PDF e WhatsApp",
-        f5Desc: "Arquivamento digital sem papel e comunicação com clientes em um toque.",
-        f5b1: "Cofre dedicado para recibos e fichas técnicas sincronizado com o Drive.",
-        f5b2: "Envio por WhatsApp em um toque de faturas e extratos de clientes.",
-        f5b3: "Impressão nativa Android e geração limpa de arquivos PDF.",
-        f5b4: "Cabeçalho e logotipo da empresa personalizáveis nos documentos impressos.",
-        f6Title: "Offline-First e Backup Privado no Google Drive",
-        f6Desc: "Sua fábrica nunca para se a internet cair — e seus dados são 100% seus.",
-        f6b1: "Zero dependência de servidores externos; funciona totalmente offline.",
-        f6b2: "Usa o escopo restrito drive.appdata (pasta oculta sem acesso a arquivos pessoais).",
-        f6b3: "Sincronização contínua ao vivo mais rotação automática de 7 backups diários.",
-        f6b4: "Restauração seletiva ou completa em um toque ao trocar de celular.",
-        f7Title: "Impressão Digital Biométrica e Arquivo Fiscal",
-        f7Desc: "Proteção financeira empresarial e encerramento anual de exercícios.",
-        f7b1: "Autenticação por impressão digital para ações sensíveis e recuperação de dados.",
-        f7b2: "Arquivamento fiscal somente leitura com visualizador de anos anteriores.",
-        f7b3: "Reinicialização limpa da numeração de faturas a cada novo ano fiscal.",
-        f7b4: "Pré-visualização seletiva do arquivo e verificação segura de restauração.",
-        f8Title: "Alarmes Nativos e Motor BiDi de 12 Idiomas",
-        f8Desc: "Agendamento preciso e usabilidade localizada para equipes internacionais.",
-        f8b1: "Alarmes exatos do sistema Android (persistem após reinicialização) para cura de lotes.",
-        f8b2: "Lembretes agendados para cobrança de clientes e reposição de insumos.",
-        f8b3: "Interface completa em 12 idiomas com alternância automática RTL/LTR.",
-        f8b4: "Isolamento estrito <bdi> para números, códigos e moedas sem erros.",
-        indTitle: "Projetado para Todos os Setores Químicos",
-        indSub: "Terminologia flexível e estrutura multivariante adaptadas à sua linha de produção.",
-        ind1Title: "🧼 Detergentes e Limpeza",
-        ind1Desc: "Detergente líquido, lava-roupas, limpadores, desinfetantes e distribuição a granel.",
-        ind2Title: "🎨 Tintas, Resinas e Revestimentos",
-        ind2Desc: "Formulações base, aditivos pigmentares, modificadores de viscosidade e rendimento.",
-        ind3Title: "🧴 Cosméticos e Cuidados Pessoais",
-        ind3Desc: "Shampoos, condicionadores, loções, variantes de fragrância e dosagem de conservantes.",
-        ind4Title: "⚗️ Perfumes e Química Industrial",
-        ind4Desc: "Mistura de óleos essenciais, alarmes de maceração, adesivos e compostos químicos.",
-        specTitle: "Especificações Técnicas e Atualizações Seguras",
-        spec1: "Plataforma: Android 7.0+ (API 24 ao Android 15)",
-        spec2: "Tamanho: ~6,1 MB (Leve, rápido e econômico na bateria)",
-        spec3: "Assinatura e Integridade: Chave criptográfica persistente — instale atualizações sobre versões anteriores sem perder dados.",
-        spec4: "Garantia de Privacidade: Zero telemetria; backups salvos exclusivamente no seu Google Drive appDataFolder.",
-        dlBoxTitle: "Pronto para Implantar o ChemPilot?",
-        dlBoxSub: "Baixe o último APK assinado diretamente do nosso canal oficial."
-      }
-    };
-
-    const langSelect = document.getElementById("langSelect");
-    const langPills = document.getElementById("langPills");
-
-    LANGUAGES.forEach(lang => {
-      const opt = document.createElement("option");
-      opt.value = lang.code;
-      opt.textContent = lang.name;
-      langSelect.appendChild(opt);
-
-      const pill = document.createElement("button");
-      pill.type = "button";
-      pill.className = "lang-pill";
-      pill.dataset.lang = lang.code;
-      pill.textContent = lang.name;
-      pill.addEventListener("click", () => applyLanguage(lang.code));
-      langPills.appendChild(pill);
-    });
-
-    function applyLanguage(code) {
-      const langObj = LANGUAGES.find(l => l.code === code) || LANGUAGES[0];
-      const dict = I18N[langObj.code] || I18N.en;
-
-      document.documentElement.lang = langObj.code;
-      document.documentElement.dir = langObj.dir;
-      langSelect.value = langObj.code;
-
-      document.querySelectorAll(".lang-pill").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === langObj.code);
-      });
-
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) {
-          el.textContent = dict[key];
-        } else if (I18N.en[key]) {
-          el.textContent = I18N.en[key];
-        }
-      });
-
-      try {
-        localStorage.setItem("chempilot_site_lang", langObj.code);
-      } catch (e) {}
-    }
-
-    langSelect.addEventListener("change", e => applyLanguage(e.target.value));
-
-    (function initLanguage() {
-      let initial = "en";
-      try {
-        const saved = localStorage.getItem("chempilot_site_lang");
-        if (saved && LANGUAGES.some(l => l.code === saved)) {
-          initial = saved;
-        }
-      } catch (e) {}
-      applyLanguage(initial);
-    })();
-  </script>
-</body>
-</html>
+        f1b1: "किसी भी लक्षित वजन या मात्रा (kg, g, L, mL) के लिए
