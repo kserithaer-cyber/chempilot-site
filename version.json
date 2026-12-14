@@ -1,8 +1,8 @@
 {
-  "version": "10.1.17",
-  "build": 181,
-  "tag": "v10.1.17",
+  "version": "10.1.18",
+  "build": 182,
+  "tag": "v10.1.18",
   "downloadUrl": "https://chempilot-download.kserithaer.workers.dev",
   "directApkUrl": "https://github.com/kserithaer-cyber/chempilot-site/releases/latest/download/ChemPilot-latest.apk",
-  "updatedAt": "2026-12-14T11:52:49Z"
+  "updatedAt": "2026-12-14T11:57:29Z"
 }
